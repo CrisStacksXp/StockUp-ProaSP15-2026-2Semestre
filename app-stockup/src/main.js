@@ -11,7 +11,7 @@ document.querySelector('#app').innerHTML = `
 
         ${new Navigation(routes).render()}
 
-        <main id="content"></main>
+        <div id="content"></div>
 
     </section>
 `;

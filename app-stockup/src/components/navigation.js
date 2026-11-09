@@ -13,7 +13,7 @@ export class Navigation {
             <a 
                href="${path}" 
                data-link
-               lass="text-white hover:text-emerald-400 transition-colors"
+               class="text-white hover:text-emerald-400 transition-colors"
             >
                ${label}
             </a>

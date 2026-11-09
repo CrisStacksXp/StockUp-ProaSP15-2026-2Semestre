@@ -4,6 +4,7 @@ export class Router {
         this.routes = routes;
 
         this.app = document.querySelector('#content');
+        this.currentComponent = null;
     }
 
     navigate(path) {
@@ -20,14 +21,40 @@ export class Router {
             ({ path }) => path === currentPath
         );
 
+        // Limpa animações e listeners da página anterior, quando existirem
+        this.currentComponent?.destroy?.();
+        this.currentComponent = null;
+
         if (!route) {
+            document.body.classList.remove('route-fullscreen');
+            document.title = 'Página não encontrada — StockUp';
             this.app.innerHTML = `
                 <h1>Página não encontrada!</h1>
             `;
             return;
         }
 
-        this.app.innerHTML = route.component();
+        // Rotas "fullscreen" escondem a navegação global do app
+        document.body.classList.toggle(
+            'route-fullscreen',
+            Boolean(route.hideChrome)
+        );
+
+        document.title = route.title ?? 'StockUp';
+
+        const component = route.component();
+        const html = typeof component === 'string'
+            ? component
+            : component.render();
+
+        this.app.innerHTML = html;
+
+        if (typeof component !== 'string') {
+            this.currentComponent = component;
+            component.mount?.();
+        }
+
+        window.scrollTo(0, 0);
     }
 
     init() {

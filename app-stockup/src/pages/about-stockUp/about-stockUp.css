@@ -1,0 +1,201 @@
+/* =========================================================
+   StockUp — Landing page
+   Estilos específicos da página about-stockUp
+   ========================================================= */
+
+.about-page {
+  --header-height: 5rem;
+  background-color: #080808;
+  color: #f3f2ed;
+}
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  border-bottom: 1px solid transparent;
+  background-color: transparent;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+.site-header[data-scrolled="true"] {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.35rem;
+  color: rgba(243, 242, 237, 0.56);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background-color: #f3f2ed;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover {
+  color: #f3f2ed;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Fundos e texturas ---------- */
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.grid-lines-dark {
+  background-image:
+    linear-gradient(rgba(8, 8, 8, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 8, 8, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 30%, transparent 100%);
+}
+
+/* ---------- Tipografia de destaque ---------- */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(243, 242, 237, 0.88);
+}
+
+.text-outline-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(8, 8, 8, 0.72);
+}
+
+@media (max-width: 640px) {
+  .text-outline,
+  .text-outline-dark {
+    -webkit-text-stroke-width: 1px;
+  }
+}
+
+@supports not (-webkit-text-stroke: 1px #000) {
+  .text-outline {
+    color: rgba(243, 242, 237, 0.55);
+  }
+
+  .text-outline-dark {
+    color: rgba(8, 8, 8, 0.45);
+  }
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ---------- Hero ---------- */
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+  padding-bottom: 0.06em;
+  margin-top: -0.04em;
+}
+
+.hero-glow {
+  background: radial-gradient(circle at center, rgba(124, 245, 200, 0.16), transparent 62%);
+}
+
+.hero-orbit {
+  animation: orbit 40s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+  will-change: transform;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ---------- Cards de nicho ---------- */
+.niche-card {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.niche-card .niche-arrow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.niche-card:hover .niche-arrow,
+.niche-card:focus-within .niche-arrow {
+  transform: rotate(45deg);
+}
+
+/* ---------- Números ---------- */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ---------- Indicadores do painel ---------- */
+.stock-bar {
+  transform-origin: left center;
+}
+
+/* ---------- Acessibilidade ---------- */
+.about-page :is(a, button):focus-visible {
+  outline: 2px solid #f3f2ed;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.about-page .is-light :is(a, button):focus-visible {
+  outline-color: #080808;
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit,
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
