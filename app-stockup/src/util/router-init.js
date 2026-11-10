@@ -5,7 +5,7 @@ import { AboutStockUp } from '../pages/about-stockUp/about-stockUp.js';
 
 export const routes = [
    {
-       path: '/about-stockUp',
+       path: '/',
        label: 'StockUp',
        title: 'StockUp — Gestão de estoque sem complicação',
        component: () => new AboutStockUp(),
@@ -13,7 +13,7 @@ export const routes = [
        hideChrome: true
    },
     {
-        path: '/',
+        path: '/dashboard',
         label: 'Dashboard',
         title: 'Dashboard — StockUp',
         component: () => new Dashboard().render(),
