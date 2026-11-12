@@ -1,9 +1,9 @@
-import { Dashboard } from '../pages/dashboard.js';
-import { Products } from '../pages/products.js';
-import { Login } from '../pages/login/login.js';
-import { Register } from '../pages/register/register.js';
+import { Dashboard } from '../../pages/dashboard.js';
+import { Products } from '../../pages/products.js';
+import { Login } from '../../pages/login/login.js';
+import { Register } from '../../pages/register/register.js';
 
-import { AboutStockUp } from '../pages/about-stockUp/about-stockUp.js';
+import { AboutStockUp } from '../../pages/about-stockUp/about-stockUp.js';
 
 export const routes = [
    {

@@ -2,8 +2,8 @@ import './style.css';
 
 import { Navigation } from './components/navigation.js';
 
-import { Router } from './util/router.js';
-import { routes } from './util/router-init.js';
+import { Router } from './util/router/router.js';
+import { routes } from './util/router/router-init.js';
 
 // Inicializa a estrutura principal
 document.querySelector('#app').innerHTML = `
