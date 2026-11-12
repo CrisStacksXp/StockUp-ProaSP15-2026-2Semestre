@@ -1,4 +1,4 @@
-export class LoginRegister {
+export class Login {
    constructor() {
 
    }
@@ -6,7 +6,7 @@ export class LoginRegister {
    render() {
       return /*html*/`
       <h1 class="px-2 py-1">
-         Login/Register Page work!
+         Login Page work!
       </h1>
       `;
    }

@@ -259,14 +259,14 @@ export class AboutStockUp {
 
             <div class="hidden items-center gap-5 lg:flex">
               <a
-                href="/login-register"
+                href="/login"
                 data-link
                 class="text-sm font-medium text-white/60 transition-colors hover:text-paper"
               >
                 Entrar
               </a>
               <a
-                href="/login-register"
+                href="/register"
                 data-link
                 class="group inline-flex items-center gap-2 rounded-full bg-paper py-2.5 pl-5 pr-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white"
               >
@@ -300,14 +300,14 @@ export class AboutStockUp {
             </nav>
             <div class="mt-6 grid grid-cols-2 gap-3">
               <a
-                href="/login-register"
+                href="/login"
                 data-link
                 class="inline-flex items-center justify-center rounded-full border border-white/15 px-4 py-3 text-sm font-semibold text-paper"
               >
                 Entrar
               </a>
               <a
-                href="/login-register"
+                href="/register"
                 data-link
                 class="inline-flex items-center justify-center rounded-full bg-paper px-4 py-3 text-sm font-semibold text-ink"
               >
@@ -363,7 +363,7 @@ export class AboutStockUp {
 
                 <div class="mt-9 flex flex-col gap-3 sm:flex-row" data-hero="actions">
                   <a
-                    href="/login-register"
+                    href="/register"
                     data-link
                     class="group inline-flex items-center justify-center gap-3 rounded-full bg-paper py-2.5 pl-6 pr-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white sm:text-base"
                   >
@@ -608,7 +608,7 @@ export class AboutStockUp {
                 </ol>
 
                 <a
-                  href="/login-register"
+                  href="/register"
                   data-link
                   class="group mt-10 inline-flex items-center gap-3 rounded-full bg-paper py-2.5 pl-6 pr-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white sm:text-base"
                   data-reveal
@@ -702,7 +702,7 @@ export class AboutStockUp {
 
                 <div class="shrink-0" data-reveal>
                   <a
-                    href="/login-register"
+                    href="/register"
                     data-link
                     class="group inline-flex items-center gap-3 rounded-full bg-ink py-3 pl-7 pr-3 text-sm font-semibold text-paper transition-colors hover:bg-black sm:text-base"
                   >
