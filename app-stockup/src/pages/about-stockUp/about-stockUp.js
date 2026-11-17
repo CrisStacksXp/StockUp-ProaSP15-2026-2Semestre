@@ -107,7 +107,9 @@ export class AboutStockUp {
     const nav = navLinks
       .map(
         ({ label, href }) => /*html*/ `
-          <a href="${href}" class="nav-link">${label}</a>
+          <li>
+            <a href="${href}" class="nav-link">${label}</a>
+          </li>
         `,
       )
       .join('');
@@ -115,13 +117,15 @@ export class AboutStockUp {
     const mobileNav = navLinks
       .map(
         ({ label, href }) => /*html*/ `
-          <a
-            href="${href}"
-            class="flex items-center justify-between border-b border-white/10 py-4 font-display text-xl font-medium text-paper"
-          >
-            ${label}
-            <i class="ph ph-arrow-down-right text-base text-white/55" aria-hidden="true"></i>
-          </a>
+          <li>
+            <a
+              href="${href}"
+              class="flex items-center justify-between border-b border-white/10 py-4 font-display text-xl font-medium text-paper"
+            >
+              ${label}
+              <i class="ph ph-arrow-down-right text-base text-white/55" aria-hidden="true"></i>
+            </a>
+          </li>
         `,
       )
       .join('');
@@ -137,39 +141,49 @@ export class AboutStockUp {
       )
       .join('');
 
+    // Várias cópias idênticas garantem que o trilho nunca termine antes da viewport.
+    // A animação desloca exatamente a largura de um grupo, mantendo o loop contínuo.
+    const marqueeGroups = Array.from(
+      { length: 8 },
+      () => /*html*/ `
+        <div class="flex shrink-0 items-center gap-8 pr-8" data-marquee-group>${marqueeGroup}</div>
+      `,
+    ).join('');
+
     const nicheCards = niches
       .map(
         ({ icon, title, copy }, index) => /*html*/ `
-          <article
-            data-reveal-item
-            class="niche-card group relative flex min-h-[15rem] flex-col justify-between bg-ink p-7 hover:bg-paper hover:text-ink sm:p-8"
-          >
-            <div class="flex items-start justify-between gap-4">
-              <span
-                class="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-xl text-paper transition-colors duration-300 group-hover:border-ink/15 group-hover:text-ink"
-              >
-                <i class="ph ${icon}" aria-hidden="true"></i>
-              </span>
-              <span class="flex items-center gap-3">
-                <span class="font-display text-[11px] font-medium tracking-[.18em] text-white/60 transition-colors group-hover:text-ink/65">
-                  0${index + 1}
-                </span>
+          <li data-reveal-item>
+            <article
+              class="niche-card group relative flex h-full min-h-[15rem] flex-col justify-between bg-ink p-7 hover:bg-paper hover:text-ink sm:p-8"
+            >
+              <div class="flex items-start justify-between gap-4">
                 <span
-                  class="niche-arrow grid h-8 w-8 place-items-center rounded-full border border-white/10 text-xs text-white/55 transition-colors group-hover:border-ink/10 group-hover:text-ink/60"
-                  aria-hidden="true"
+                  class="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-xl text-paper transition-colors duration-300 group-hover:border-ink/15 group-hover:text-ink"
                 >
-                  <i class="ph ph-arrow-up-right"></i>
+                  <i class="ph ${icon}" aria-hidden="true"></i>
                 </span>
-              </span>
-            </div>
+                <span class="flex items-center gap-3">
+                  <span class="font-display text-[11px] font-medium tracking-[.18em] text-white/60 transition-colors group-hover:text-ink/65">
+                    0${index + 1}
+                  </span>
+                  <span
+                    class="niche-arrow grid h-8 w-8 place-items-center rounded-full border border-white/10 text-xs text-white/55 transition-colors group-hover:border-ink/10 group-hover:text-ink/60"
+                    aria-hidden="true"
+                  >
+                    <i class="ph ph-arrow-up-right"></i>
+                  </span>
+                </span>
+              </div>
 
-            <div class="mt-10">
-              <h3 class="font-display text-2xl font-semibold tracking-tight">${title}</h3>
-              <p class="mt-3 max-w-xs text-sm leading-6 text-white/65 transition-colors group-hover:text-ink/60">
-                ${copy}
-              </p>
-            </div>
-          </article>
+              <div class="mt-10">
+                <h3 class="font-display text-2xl font-semibold tracking-tight">${title}</h3>
+                <p class="mt-3 max-w-xs text-sm leading-6 text-white/65 transition-colors group-hover:text-ink/60">
+                  ${copy}
+                </p>
+              </div>
+            </article>
+          </li>
         `,
       )
       .join('');
@@ -177,11 +191,13 @@ export class AboutStockUp {
     const benefitCards = benefits
       .map(
         ({ icon, title, copy }) => /*html*/ `
-          <article class="border-t border-ink/15 pt-6" data-reveal-item>
-            <i class="ph ${icon} text-2xl text-ink/70" aria-hidden="true"></i>
-            <h3 class="mt-5 font-display text-xl font-semibold tracking-tight">${title}</h3>
-            <p class="mt-2 max-w-sm text-sm leading-6 text-ink/65">${copy}</p>
-          </article>
+          <li data-reveal-item>
+            <article class="border-t border-ink/15 pt-6">
+              <i class="ph ${icon} text-2xl text-ink/70" aria-hidden="true"></i>
+              <h3 class="mt-5 font-display text-xl font-semibold tracking-tight">${title}</h3>
+              <p class="mt-2 max-w-sm text-sm leading-6 text-ink/65">${copy}</p>
+            </article>
+          </li>
         `,
       )
       .join('');
@@ -189,11 +205,11 @@ export class AboutStockUp {
     const statCards = stats
       .map(
         ({ prefix = '', value, suffix = '', label }) => /*html*/ `
-          <div class="bg-paper p-5 sm:p-6" data-reveal-item>
-            <p class="stat-number font-display text-4xl font-semibold tracking-[-.04em] sm:text-5xl">
+          <div class="flex flex-col-reverse bg-paper p-5 sm:p-6" data-reveal-item>
+            <dt class="mt-3 text-xs leading-5 text-ink/60 sm:text-sm">${label}</dt>
+            <dd class="stat-number font-display text-4xl font-semibold tracking-[-.04em] sm:text-5xl">
               ${prefix}<span data-count="${value}">${value}</span>${suffix}
-            </p>
-            <p class="mt-3 text-xs leading-5 text-ink/60 sm:text-sm">${label}</p>
+            </dd>
           </div>
         `,
       )
@@ -218,15 +234,15 @@ export class AboutStockUp {
     const stockRows = stockItems
       .map(
         ({ name, qty, width, bar, text }) => /*html*/ `
-          <div>
+          <li>
             <div class="mb-2 flex items-center justify-between gap-4 text-sm">
               <span class="text-white/70">${name}</span>
               <span class="font-medium ${text}">${qty}</span>
             </div>
-            <div class="h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div class="h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
               <div class="stock-bar h-full rounded-full ${width} ${bar}" data-bar></div>
             </div>
-          </div>
+          </li>
         `,
       )
       .join('');
@@ -234,7 +250,7 @@ export class AboutStockUp {
     return /*html*/ `
       <div class="about-page" id="topo">
         <a
-          href="#inicio"
+          href="#conteudo"
           class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-paper focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
         >
           Pular para o conteúdo
@@ -246,15 +262,17 @@ export class AboutStockUp {
             <a href="#inicio" class="flex items-center" aria-label="StockUp — início">
               <img
                 src="/logo-stockUp.png"
-                alt="StockUp"
+                alt=""
                 width="617"
                 height="166"
                 class="h-8 w-auto sm:h-9"
               />
             </a>
 
-            <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">
-              ${nav}
+            <nav class="hidden lg:flex" aria-label="Navegação principal">
+              <ul class="flex items-center gap-8">
+                ${nav}
+              </ul>
             </nav>
 
             <div class="hidden items-center gap-5 lg:flex">
@@ -295,8 +313,10 @@ export class AboutStockUp {
             data-menu
             hidden
           >
-            <nav class="flex flex-col" aria-label="Navegação móvel">
-              ${mobileNav}
+            <nav aria-label="Navegação móvel">
+              <ul class="flex flex-col">
+                ${mobileNav}
+              </ul>
             </nav>
             <div class="mt-6 grid grid-cols-2 gap-3">
               <a
@@ -317,10 +337,11 @@ export class AboutStockUp {
           </div>
         </header>
 
-        <main>
+        <main id="conteudo" tabindex="-1">
           <!-- ============================ HERO ============================ -->
           <section
             id="inicio"
+            aria-labelledby="inicio-title"
             class="relative isolate overflow-hidden bg-ink px-5 pb-14 pt-32 sm:pt-36 lg:px-8 lg:pb-20 lg:pt-40"
           >
             <div class="grid-lines absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
@@ -346,11 +367,14 @@ export class AboutStockUp {
                   class="inline-flex items-center gap-2.5 rounded-full border text-amber-400 border-amber-300/15 bg-amber-500/[.04] px-4 py-2 text-[11px] font-medium uppercase tracking-[.18em] text-white/70"
                   data-hero="eyebrow"
                 >
-                  <i class="ph ph-warning text-amber-400 text-2xl"></i>
+                  <i class="ph ph-warning text-amber-400 text-2xl" aria-hidden="true"></i>
                   Projeto em desenvolvimento — versão de demonstração
                 </p>
 
-                <h1 class="mt-7 font-display text-[clamp(2.2rem,6.2vw,5rem)] font-semibold leading-[.94] tracking-[-.055em] text-paper">
+                <h1
+                  id="inicio-title"
+                  class="mt-7 font-display text-[clamp(2.2rem,6.2vw,5rem)] font-semibold leading-[.94] tracking-[-.055em] text-paper"
+                >
                   <span class="hero-line-mask"><span class="block" data-hero="line">O controle do</span></span>
                   <span class="hero-line-mask"><span class="block" data-hero="line">seu negócio,</span></span>
                   <span class="hero-line-mask"><span class="block text-outline" data-hero="line">sem complicação.</span></span>
@@ -410,7 +434,7 @@ export class AboutStockUp {
                       <source srcset="/stockUp-neon.webp" type="image/webp" />
                       <img
                         src="/stockUp-neon.png"
-                        alt="Elemento visual neon do StockUp"
+                        alt=""
                         width="1282"
                         height="1117"
                         class="w-[82%] drop-shadow-[0_0_70px_rgba(94,234,212,.22)]"
@@ -458,25 +482,31 @@ export class AboutStockUp {
           </section>
 
           <!-- ============================ MARQUEE ============================ -->
-          <div class="marquee-mask overflow-hidden border-y border-ink/10 bg-paper py-4 text-ink">
+          <div class="marquee-mask overflow-hidden border-y border-ink/10 bg-paper py-4 text-ink" aria-hidden="true">
             <div
               class="marquee-track flex w-max items-center whitespace-nowrap font-display text-xs font-semibold uppercase tracking-[.2em] sm:text-sm"
               data-marquee
             >
-              <div class="flex shrink-0 items-center gap-8 pr-8">${marqueeGroup}</div>
-              <div class="flex shrink-0 items-center gap-8 pr-8" aria-hidden="true">${marqueeGroup}</div>
+              ${marqueeGroups}
             </div>
           </div>
 
           <!-- ============================ MANIFESTO ============================ -->
-          <section id="sobre" class="is-light relative scroll-mt-24 overflow-hidden bg-paper px-5 py-20 text-ink lg:px-8 lg:py-28">
+          <section
+            id="sobre"
+            aria-labelledby="sobre-title"
+            class="is-light relative scroll-mt-24 overflow-hidden bg-paper px-5 py-20 text-ink lg:px-8 lg:py-28"
+          >
             <div class="grid-lines-dark absolute inset-0 opacity-60" aria-hidden="true"></div>
 
             <div class="relative mx-auto max-w-7xl">
               <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
                 <div data-reveal>
                   <p class="eyebrow text-ink/60">01 — Manifesto</p>
-                  <h2 class="mt-5 max-w-md font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] sm:text-5xl lg:text-6xl">
+                  <h2
+                    id="sobre-title"
+                    class="mt-5 max-w-md font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] sm:text-5xl lg:text-6xl"
+                  >
                     Menos planilhas.<br />
                     <span class="text-outline-dark">Mais decisões.</span>
                   </h2>
@@ -497,30 +527,34 @@ export class AboutStockUp {
                     de atenção — sem obrigar você a virar especialista em sistemas.
                   </p>
 
-                  <div class="mt-12 grid gap-8 sm:grid-cols-3" data-reveal-group>
-                    <div class="border-t border-ink/15 pt-5" data-reveal-item>
-                      <span class="font-display text-xs font-semibold text-ink/60">01</span>
+                  <ul class="mt-12 grid gap-8 sm:grid-cols-3" role="list" data-reveal-group>
+                    <li class="border-t border-ink/15 pt-5" data-reveal-item>
+                      <span class="font-display text-xs font-semibold text-ink/60" aria-hidden="true">01</span>
                       <h3 class="mt-3 font-display text-lg font-semibold tracking-tight">Centralize</h3>
                       <p class="mt-2 text-sm leading-6 text-ink/60">Produtos e vendas no mesmo lugar.</p>
-                    </div>
-                    <div class="border-t border-ink/15 pt-5" data-reveal-item>
-                      <span class="font-display text-xs font-semibold text-ink/60">02</span>
+                    </li>
+                    <li class="border-t border-ink/15 pt-5" data-reveal-item>
+                      <span class="font-display text-xs font-semibold text-ink/60" aria-hidden="true">02</span>
                       <h3 class="mt-3 font-display text-lg font-semibold tracking-tight">Automatize</h3>
                       <p class="mt-2 text-sm leading-6 text-ink/60">Estoque e totais atualizados sozinhos.</p>
-                    </div>
-                    <div class="border-t border-ink/15 pt-5" data-reveal-item>
-                      <span class="font-display text-xs font-semibold text-ink/60">03</span>
+                    </li>
+                    <li class="border-t border-ink/15 pt-5" data-reveal-item>
+                      <span class="font-display text-xs font-semibold text-ink/60" aria-hidden="true">03</span>
                       <h3 class="mt-3 font-display text-lg font-semibold tracking-tight">Visualize</h3>
                       <p class="mt-2 text-sm leading-6 text-ink/60">Indicadores claros para decidir melhor.</p>
-                    </div>
-                  </div>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
           </section>
 
           <!-- ============================ NICHOS ============================ -->
-          <section id="nichos" class="relative scroll-mt-24 overflow-hidden bg-ink px-5 py-20 lg:px-8 lg:py-28">
+          <section
+            id="nichos"
+            aria-labelledby="nichos-title"
+            class="relative scroll-mt-24 overflow-hidden bg-ink px-5 py-20 lg:px-8 lg:py-28"
+          >
             <div
               class="pointer-events-none absolute -right-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-mint/[.06] blur-[120px]"
               aria-hidden="true"
@@ -530,7 +564,10 @@ export class AboutStockUp {
               <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div data-reveal>
                   <p class="eyebrow text-white/55">02 — Nichos de mercado</p>
-                  <h2 class="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] text-paper sm:text-6xl">
+                  <h2
+                    id="nichos-title"
+                    class="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] text-paper sm:text-6xl"
+                  >
                     Adaptável ao<br />
                     <span class="text-outline">seu segmento.</span>
                   </h2>
@@ -541,12 +578,13 @@ export class AboutStockUp {
                 </p>
               </div>
 
-              <div
+              <ul
                 class="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3"
+                role="list"
                 data-reveal-group
               >
                 ${nicheCards}
-              </div>
+              </ul>
 
               <p class="mt-5 text-xs leading-6 text-white/60">
                 * Segmentos ilustrativos. O sistema pode ser configurado para diferentes tipos de negócio.
@@ -555,12 +593,19 @@ export class AboutStockUp {
           </section>
 
           <!-- ============================ IMPACTO ============================ -->
-          <section id="impacto" class="is-light relative scroll-mt-24 overflow-hidden bg-paper px-5 py-20 text-ink lg:px-8 lg:py-28">
+          <section
+            id="impacto"
+            aria-labelledby="impacto-title"
+            class="is-light relative scroll-mt-24 overflow-hidden bg-paper px-5 py-20 text-ink lg:px-8 lg:py-28"
+          >
             <div class="mx-auto max-w-7xl">
               <div class="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-end lg:gap-20">
                 <div data-reveal>
                   <p class="eyebrow text-ink/60">03 — Impacto</p>
-                  <h2 class="mt-5 max-w-md font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] sm:text-5xl lg:text-6xl">
+                  <h2
+                    id="impacto-title"
+                    class="mt-5 max-w-md font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] sm:text-5xl lg:text-6xl"
+                  >
                     O resultado aparece na rotina.
                   </h2>
                   <p class="mt-6 max-w-md text-sm leading-7 text-ink/65">
@@ -569,22 +614,26 @@ export class AboutStockUp {
                   </p>
                 </div>
 
-                <div
+                <dl
                   class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10 sm:grid-cols-4"
                   data-reveal-group
                 >
                   ${statCards}
-                </div>
+                </dl>
               </div>
 
-              <div class="mt-16 grid gap-8 md:grid-cols-3" data-reveal-group>
+              <ul class="mt-16 grid gap-8 md:grid-cols-3" role="list" data-reveal-group>
                 ${benefitCards}
-              </div>
+              </ul>
             </div>
           </section>
 
           <!-- ============================ SIMULAÇÃO ============================ -->
-          <section id="simulacao" class="relative scroll-mt-24 overflow-hidden bg-ink px-5 py-20 lg:px-8 lg:py-28">
+          <section
+            id="simulacao"
+            aria-labelledby="simulacao-title"
+            class="relative scroll-mt-24 overflow-hidden bg-ink px-5 py-20 lg:px-8 lg:py-28"
+          >
             <div class="grid-lines absolute inset-0 opacity-40" aria-hidden="true"></div>
             <div
               class="pointer-events-none absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-emerald-400/[.07] blur-[130px]"
@@ -594,7 +643,11 @@ export class AboutStockUp {
             <div class="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20">
               <div>
                 <p class="eyebrow text-white/55" data-reveal>04 — Simulação</p>
-                <h2 class="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] text-paper sm:text-5xl" data-reveal>
+                <h2
+                  id="simulacao-title"
+                  class="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-[-.045em] text-paper sm:text-5xl"
+                  data-reveal
+                >
                   Da entrada à venda,
                   <span class="text-white/55">tudo conectado.</span>
                 </h2>
@@ -620,7 +673,7 @@ export class AboutStockUp {
                 </a>
               </div>
 
-              <div class="relative" data-reveal>
+              <figure class="relative" data-reveal>
                 <div class="absolute -inset-5 rounded-[3rem] bg-mint/[.07] blur-3xl" aria-hidden="true"></div>
 
                 <div
@@ -639,26 +692,26 @@ export class AboutStockUp {
                     </div>
                   </div>
 
-                  <div class="grid grid-cols-1 gap-3 py-5 min-[420px]:grid-cols-2">
+                  <dl class="grid grid-cols-1 gap-3 py-5 min-[420px]:grid-cols-2">
                     <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
-                      <div class="flex items-center justify-between text-[10px] uppercase tracking-[.12em] text-white/55">
+                      <dt class="flex items-center justify-between text-[10px] uppercase tracking-[.12em] text-white/55">
                         <span>Total vendido</span>
                         <i class="ph ph-trend-up text-mint" aria-hidden="true"></i>
-                      </div>
-                      <p class="mt-3 font-display text-xl font-semibold tracking-tight text-paper min-[420px]:text-2xl">
+                      </dt>
+                      <dd class="mt-3 font-display text-xl font-semibold tracking-tight text-paper min-[420px]:text-2xl">
                         R$ 2.480<span class="text-sm text-white/55">,00</span>
-                      </p>
-                      <p class="mt-1 text-[11px] text-mint/80">Resumo de vendas</p>
+                      </dd>
+                      <dd class="mt-1 text-[11px] text-mint/80">Resumo de vendas</dd>
                     </div>
                     <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
-                      <div class="flex items-center justify-between text-[10px] uppercase tracking-[.12em] text-white/55">
+                      <dt class="flex items-center justify-between text-[10px] uppercase tracking-[.12em] text-white/55">
                         <span>Produtos</span>
                         <i class="ph ph-package text-white/65" aria-hidden="true"></i>
-                      </div>
-                      <p class="mt-3 font-display text-xl font-semibold tracking-tight text-paper min-[420px]:text-2xl">128</p>
-                      <p class="mt-1 text-[11px] text-white/55">Itens cadastrados</p>
+                      </dt>
+                      <dd class="mt-3 font-display text-xl font-semibold tracking-tight text-paper min-[420px]:text-2xl">128</dd>
+                      <dd class="mt-1 text-[11px] text-white/55">Itens cadastrados</dd>
                     </div>
-                  </div>
+                  </dl>
 
                   <div class="rounded-2xl border border-white/10 bg-white/[.03] p-4 sm:p-5">
                     <div class="mb-5 flex items-center justify-between gap-3">
@@ -671,21 +724,24 @@ export class AboutStockUp {
                       </span>
                     </div>
 
-                    <div class="space-y-4">
+                    <ul class="space-y-4" role="list">
                       ${stockRows}
-                    </div>
+                    </ul>
                   </div>
-
-                  <p class="mt-4 text-center text-[10px] text-white/55">
-                    Prévia conceitual — números e produtos fictícios
-                  </p>
                 </div>
-              </div>
+
+                <figcaption class="mt-4 text-center text-[10px] text-white/55">
+                  Prévia conceitual — números e produtos fictícios
+                </figcaption>
+              </figure>
             </div>
           </section>
-
           <!-- ============================ CTA FINAL ============================ -->
-          <section class="is-light relative overflow-hidden bg-paper px-5 py-20 text-ink lg:px-8 lg:py-28">
+          <section
+            id="comecar"
+            aria-labelledby="cta-title"
+            class="is-light relative overflow-hidden bg-paper px-5 py-20 text-ink lg:px-8 lg:py-28"
+          >
             <div class="grid-lines-dark absolute inset-0 opacity-50" aria-hidden="true"></div>
 
             <div class="relative mx-auto max-w-7xl">
@@ -693,6 +749,7 @@ export class AboutStockUp {
 
               <div class="mt-6 flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
                 <h2
+                  id="cta-title"
                   class="max-w-4xl font-display text-[clamp(2.6rem,6.2vw,5.6rem)] font-semibold leading-[.98] tracking-[-.05em]"
                   data-reveal
                 >
@@ -736,39 +793,47 @@ export class AboutStockUp {
             </div>
 
             <div>
-              <h3 class="eyebrow text-ink/65">Projeto</h3>
-              <div class="mt-5 flex flex-col items-start gap-3 text-sm text-ink/60">
-                <a
-                  href="https://github.com/CrisStacksXp/StockUp-ProaSP15-2026-2Semestre"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="inline-flex items-center gap-2 transition-colors hover:text-ink"
-                >
-                  Repositório GitHub <i class="ph ph-arrow-up-right text-xs" aria-hidden="true"></i>
-                </a>
-                <a
-                  href="https://www.figma.com/design/NxjxRFNNGmrascRsjAgbH3/Untitled?node-id=1-5&p=f&t=0b31aMWiyL9FBQ1M-0"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="inline-flex items-center gap-2 transition-colors hover:text-ink"
-                >
-                  Protótipo no Figma <i class="ph ph-arrow-up-right text-xs" aria-hidden="true"></i>
-                </a>
-                <a href="#sobre" class="transition-colors hover:text-ink">Sobre o projeto</a>
-              </div>
+              <h2 class="eyebrow text-ink/65">Projeto</h2>
+              <nav aria-label="Links do projeto">
+                <ul class="mt-5 flex flex-col items-start gap-3 text-sm text-ink/60" role="list">
+                  <li>
+                    <a
+                      href="https://github.com/CrisStacksXp/StockUp-ProaSP15-2026-2Semestre"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-flex items-center gap-2 transition-colors hover:text-ink"
+                    >
+                      Repositório GitHub <i class="ph ph-arrow-up-right text-xs" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.figma.com/design/NxjxRFNNGmrascRsjAgbH3/Untitled?node-id=1-5&p=f&t=0b31aMWiyL9FBQ1M-0"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline-flex items-center gap-2 transition-colors hover:text-ink"
+                    >
+                      Protótipo no Figma <i class="ph ph-arrow-up-right text-xs" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#sobre" class="transition-colors hover:text-ink">Sobre o projeto</a>
+                  </li>
+                </ul>
+              </nav>
             </div>
 
             <div>
-              <h3 class="eyebrow text-ink/65">Desenvolvedores</h3>
-              <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-ink/60">
-                <span>Cristiano</span>
-                <span>Paulo</span>
-                <span>Menezes</span>
-                <span>Vitória</span>
-                <span>Laura</span>
-                <span>Luan</span>
-                <span>Lívia</span>
-              </div>
+              <h2 class="eyebrow text-ink/65">Desenvolvedores</h2>
+              <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-ink/60" role="list">
+                <li>Cristiano</li>
+                <li>Paulo</li>
+                <li>Menezes</li>
+                <li>Vitória</li>
+                <li>Laura</li>
+                <li>Luan</li>
+                <li>Lívia</li>
+              </ul>
             </div>
           </div>
 
@@ -935,9 +1000,12 @@ export class AboutStockUp {
       }
 
       const marquee = root.querySelector('[data-marquee]');
-      if (marquee) {
+      const marqueeGroups = root.querySelectorAll('[data-marquee-group]');
+      if (marquee && marqueeGroups.length > 1) {
+        // Desloca exatamente uma cópia do grupo: o fim do trilho encontra o início
+        // da cópia seguinte, sem lacuna visível em nenhuma largura de tela.
         gsap.to(marquee, {
-          xPercent: -50,
+          xPercent: -100 / marqueeGroups.length,
           duration: 30,
           ease: 'none',
           repeat: -1,

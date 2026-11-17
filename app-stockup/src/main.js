@@ -7,13 +7,13 @@ import { routes } from './util/router/router-init.js';
 
 // Inicializa a estrutura principal
 document.querySelector('#app').innerHTML = `
-    <section id="center">
+    <div id="center">
 
         ${new Navigation(routes).render()}
 
         <div id="content"></div>
 
-    </section>
+    </div>
 `;
 
 // Inicializa o roteador
