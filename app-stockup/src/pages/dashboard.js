@@ -1,3 +1,6 @@
+import { ButtonComponent } from '../components/button.js';
+import { TextBoxComponent } from '../components/text-box.js';
+
 export class Dashboard {
     constructor() {
 
@@ -25,7 +28,21 @@ export class Dashboard {
               Tag ancora
               
               </a>
+            ${new ButtonComponent({
+                label: 'Clique aqui',
+                iconLeft: 'ph ph-plus',
+                fullWidth: false,
+                className: 'gap-2',
+            }).render()}
 
+            ${new TextBoxComponent({
+                type: 'text',
+                placeholder: 'Digite seu nome...',
+                label: 'Nome',
+                name: 'nome',
+                iconLeft: 'ph ph-user',
+                error: '',
+            }).render()}
         </main>
     `;
     }

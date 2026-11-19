@@ -1,12 +1,9 @@
-import './button.css';
-
 export class ButtonComponent {
   constructor({
     label = '',
-    variant = 'primary', 
-    type = 'button',
-    iconLeft = '',
-    iconRight = '',
+    type = 'button',     // 'button' | 'submit' | 'reset'
+    iconLeft = '',       // ex: 'ph ph-plus'
+    iconRight = '',      // ex: 'ph ph-arrow-right'
     disabled = false,
     fullWidth = false,
     id = '',
@@ -15,7 +12,6 @@ export class ButtonComponent {
     data = {},
   } = {}) {
     this.label = label;
-    this.variant = variant;
     this.type = type;
     this.iconLeft = iconLeft;
     this.iconRight = iconRight;
@@ -28,10 +24,11 @@ export class ButtonComponent {
   }
 
   render() {
+    // Usamos a nossa classe coringa .control-3d e adicionamos suporte a full-width e classes customizadas
     const classes = [
-      'btn__default',
-      `btn__${this.variant}`,
-      this.fullWidth ? 'btn__full' : '',
+      'control-3d',
+      this.fullWidth ? 'w-full' : '',
+      this.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '',
       this.className,
     ]
       .filter(Boolean)
@@ -55,7 +52,7 @@ export class ButtonComponent {
         ${dataAttributes}
       >
         ${this.iconLeft ? `<i class="${this.iconLeft}" aria-hidden="true"></i>` : ''}
-        ${this.label ? `<span class="btn__label">${this.label}</span>` : ''}
+        ${this.label ? `<span>${this.label}</span>` : ''}
         ${this.iconRight ? `<i class="${this.iconRight}" aria-hidden="true"></i>` : ''}
       </button>
     `;
