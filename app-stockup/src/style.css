@@ -1,54 +1,69 @@
 @import "tailwindcss";
 
+@source "../index.html";
+@source "./**/*.{html,js,jsx,ts,tsx}";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-mist-100: #f1f3f3;
+  --color-mist-200: #e2e6e6;
+  --color-mist-300: #c5cdcd;
 
-  --color-ink: #080808;
-  --color-ink-soft: #111111;
-  --color-paper: #f3f2ed;
-  --color-paper-soft: #e8e7e0;
-  --color-mint: #7cf5c8;
-}
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    min-width: 320px;
-    background-color: #ffffff;
-    color: #080808;
-    font-family: var(--font-sans);
-    text-rendering: optimizeLegibility;
-  }
-
-  ::selection {
-    background-color: #080808;
-    color: #f3f2ed;
-  }
-
-  /* Rotas "fullscreen" (landing pages) escondem a navegação global do app */
-  body.route-fullscreen {
-    background-color: var(--color-ink);
-  }
-
-  body.route-fullscreen #center > aside {
-    display: none;
-  }
-
-  body.route-fullscreen #content {
-    width: 100%;
-  }
+  --color-obsidian-100: #26292e;
+  --color-obsidian-200: #1c1e22;
+  --color-obsidian-300: #131518;
 }
 
 @layer components {
-  .btn-primary {
-    @apply rounded-full px-8 py-6 bg-linear-to-r from-mist-800 to-mist-950 shadow-[inset_0_-4px_4px_rgba(0,0,0,0.25)] shadow-[inset_0_4px_4px_rgba(255,255,255,0.25)];
+  /* CORINGA INTERATIVO: .control-3d */
+  .control-3d {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-3xl font-medium transition-all duration-200 ease-out;
+    @apply bg-mist-100 border border-white text-black;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15), inset 0 -3px 4px rgba(255, 255, 255, 0.9);
   }
-}
 
-.text {
-  color: #e8e8e3;
+  .dark .control-3d {
+    @apply bg-obsidian-100 border border-white/10 text-gray-100;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 -2px 4px rgba(255, 255, 255, 0.08);
+  }
+
+  .control-3d:hover,
+  .control-3d:focus {
+    @apply outline-none translate-y-[1px];
+    box-shadow: inset 0 -3px 6px rgba(255, 255, 255, 0.9), inset 0 3px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .dark .control-3d:hover,
+  .dark .control-3d:focus {
+    box-shadow: inset 0 -2px 5px rgba(255, 255, 255, 0.06), inset 0 3px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  .control-3d:active {
+    @apply translate-y-[2px];
+  }
+
+  /* CARDS MÉDIOS: .card-3d */
+  .card-3d {
+    @apply p-6 rounded-3xl transition-all duration-300;
+    @apply bg-mist-100 border border-white text-black;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1), inset 0 -4px 6px rgba(255, 255, 255, 0.9);
+  }
+
+  .dark .card-3d {
+    @apply bg-obsidian-200 border border-white/10 text-gray-100;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), inset 0 -3px 6px rgba(255, 255, 255, 0.06);
+  }
+
+  /* GRANDES SEÇÕES: .section-3d */
+  .section-3d {
+    @apply p-8 rounded-[2.5rem] transition-all duration-300;
+    @apply bg-mist-300 border-2 border-white text-black;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15), inset 0 -6px 12px rgba(255, 255, 255, 0.8);
+  }
+
+  .dark .section-3d {
+    @apply bg-obsidian-300 border border-white/10 text-white;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 -4px 10px rgba(255, 255, 255, 0.05);
+  }
 }
