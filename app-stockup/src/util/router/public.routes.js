@@ -1,9 +1,9 @@
-import { Dashboard } from '../../pages/dashboard.js';
-import { Products } from '../../pages/products.js';
+import { AboutStockUp } from '../../pages/about-stockUp/about-stockUp.js';
+import { AppControlPage } from '../../pages/appControl.page.js';
 import { Login } from '../../pages/login/login.js';
 import { Register } from '../../pages/register/register.js';
 
-import { AboutStockUp } from '../../pages/about-stockUp/about-stockUp.js';
+import { appRoutes } from './app.router.js';
 
 export const routes = [
    {
@@ -26,6 +26,13 @@ export const routes = [
         label: 'Cadastro',
         title: 'Cadastro — StockUp',
         component: () => new Register().render(),
+        protected: false
+    },
+    {
+        path: '/app',
+        label: 'Peinel de controle',
+        title: 'App — StockUp',
+        component: () => new AppControlPage().render(),
         protected: false
     },
 ];

@@ -1,7 +1,7 @@
 import { ButtonComponent } from '../components/button.js';
 import { TextBoxComponent } from '../components/text-box.js';
 
-export class Dashboard {
+export class DashboardPage {
     constructor() {
 
     }
