@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+@import url('https://fonts.googleapis.com/css2?family=Jura:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
 @source "../index.html";
 @source "./**/*.{html,js,jsx,ts,tsx}";
 
@@ -13,12 +16,17 @@
   --color-obsidian-100: #26292e;
   --color-obsidian-200: #1c1e22;
   --color-obsidian-300: #131518;
+
+  --font-sans: 'Poppins', sans-serif;
+  --font-jura: 'Jura', sans-serif;
 }
 
 @layer components {
-  /* CORINGA INTERATIVO: .control-3d */
+  /* =========================================================
+     1. CORINGA INTERATIVO: .control-3d (Saltado para fora)
+     ========================================================= */
   .control-3d {
-    @apply inline-flex items-center justify-center px-4 py-2 rounded-3xl font-medium transition-all duration-200 ease-out;
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-2xl font-medium transition-all duration-200 ease-out;
     @apply bg-mist-100 border border-white text-black;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15), inset 0 -3px 4px rgba(255, 255, 255, 0.9);
   }
@@ -30,10 +38,14 @@
 
   .control-3d:hover,
   .control-3d:focus {
-    @apply outline-none translate-y-[1px];
+    @apply outline-none;
     box-shadow: inset 0 -3px 6px rgba(255, 255, 255, 0.9), inset 0 3px 6px rgba(0, 0, 0, 0.2);
   }
-
+  .control-3d-inset:hover,
+  .control-3d-inset:focus {
+    @apply outline-none;
+    box-shadow: inset 0 -3px 6px rgba(255, 255, 255, 0.9), inset 0 3px 6px rgba(0, 0, 0, 0.2);
+  } 
   .dark .control-3d:hover,
   .dark .control-3d:focus {
     box-shadow: inset 0 -2px 5px rgba(255, 255, 255, 0.06), inset 0 3px 8px rgba(0, 0, 0, 0.7);
@@ -43,7 +55,24 @@
     @apply translate-y-[2px];
   }
 
-  /* CARDS MÉDIOS: .card-3d */
+  /* =========================================================
+     1.1. CORINGA INTERATIVO INSET: .control-3d-inset (Afundado / Cavidade)
+     Mantém a mesma cor de fundo, mas inverte as sombras internas
+     ========================================================= */
+  .control-3d-inset {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-2xl font-medium transition-all duration-200 ease-out;
+    @apply bg-mist-100 border border-white/40 text-black;
+    box-shadow: inset 0 4px 8px black, inset 0 -4px 8px white;
+  }
+
+  .dark .control-3d-inset {
+    @apply bg-obsidian-100 border border-white/5 text-gray-100;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7), inset 0 -2px 4px rgba(255, 255, 255, 0.05);
+  }
+
+  /* =========================================================
+     2. CARDS MÉDIOS: .card-3d (Saltado para fora)
+     ========================================================= */
   .card-3d {
     @apply p-6 rounded-3xl transition-all duration-300;
     @apply bg-mist-100 border border-white text-black;
@@ -55,7 +84,23 @@
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), inset 0 -3px 6px rgba(255, 255, 255, 0.06);
   }
 
-  /* GRANDES SEÇÕES: .section-3d */
+  /* =========================================================
+     2.1. CARDS MÉDIOS INSET: .card-3d-inset (Afundado / Cavidade)
+     ========================================================= */
+  .card-3d-inset {
+    @apply p-6 rounded-3xl transition-all duration-300;
+    @apply bg-mist-100 border border-white/50 text-black;
+    box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.2), inset 0 -4px 6px rgba(255, 255, 255, 0.9);
+  }
+
+  .dark .card-3d-inset {
+    @apply bg-obsidian-200 border border-white/5 text-gray-100;
+    box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.8), inset 0 -3px 6px rgba(255, 255, 255, 0.05);
+  }
+
+  /* =========================================================
+     3. GRANDES SEÇÕES: .section-3d (Saltado para fora)
+     ========================================================= */
   .section-3d {
     @apply p-8 rounded-[2.5rem] transition-all duration-300;
     @apply bg-mist-300 border-2 border-white text-black;
@@ -65,5 +110,19 @@
   .dark .section-3d {
     @apply bg-obsidian-300 border border-white/10 text-white;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 -4px 10px rgba(255, 255, 255, 0.05);
+  }
+
+  /* =========================================================
+     3.1. GRANDES SEÇÕES INSET: .section-3d-inset (Afundado / Cavidade)
+     ========================================================= */
+  .section-3d-inset {
+    @apply p-8 rounded-[2.5rem] transition-all duration-300;
+    @apply bg-mist-300 border-2 border-white/60 text-black;
+    box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.25), inset 0 -6px 12px rgba(255, 255, 255, 0.9);
+  }
+
+  .dark .section-3d-inset {
+    @apply bg-obsidian-300 border border-white/5 text-white;
+    box-shadow: inset 0 16px 32px rgba(0, 0, 0, 0.9), inset 0 -6px 12px rgba(255, 255, 255, 0.05);
   }
 }

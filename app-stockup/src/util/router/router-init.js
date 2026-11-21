@@ -15,20 +15,6 @@ export const routes = [
        hideChrome: true
    },
     {
-        path: '/dashboard',
-        label: 'Dashboard',
-        title: 'Dashboard — StockUp',
-        component: () => new Dashboard().render(),
-        protected: true
-    },
-    {
-        path: '/produtos',
-        label: 'Produtos',
-        title: 'Produtos — StockUp',
-        component: () => new Products().render(),
-        protected: true
-    },
-    {
         path: '/login',
         label: 'Login',
         title: 'Login — StockUp',
@@ -42,6 +28,4 @@ export const routes = [
         component: () => new Register().render(),
         protected: false
     },
-
-
 ];
