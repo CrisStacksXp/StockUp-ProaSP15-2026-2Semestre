@@ -43,11 +43,6 @@
     box-shadow: inset 0 -3px 6px rgba(255, 255, 255, 0.9), inset 0 3px 6px rgba(0, 0, 0, 0.2);
   }
 
-  .control-3d-inset:hover,
-  .control-3d-inset:focus {
-    box-shadow: 0 4px 8px rgb(0, 0, 0), inset 0 -3px 4px rgb(255, 255, 255);
-  }
-
   .dark .control-3d-hover:hover,
   .dark .control-3d-focus:focus {
     box-shadow: inset 0 -2px 5px rgba(255, 255, 255, 0.06), inset 0 3px 8px rgba(0, 0, 0, 0.7);
@@ -72,11 +67,20 @@
     box-shadow: inset 0 4px 4px black, inset 0 -4px 4px white;
   }
 
-  .dark .control-3d-inset {
-    @apply bg-obsidian-100 border border-white/5 text-gray-100;
-    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7), inset 0 -2px 4px rgba(255, 255, 255, 0.05);
+  .control-3d-inset:hover,
+  .control-3d-inset:focus {
+    box-shadow: 0 4px 8px rgb(0, 0, 0), inset 0 -3px 4px rgb(255, 255, 255);
   }
 
+  .dark .control-3d-inset {
+    @apply bg-obsidian-100 border border-white/5 text-gray-100;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 1), inset 0 -2px 4px rgba(255, 255, 255, 0.04);
+  }
+
+  .dark .control-3d-inset:hover,
+  .dark .control-3d-inset:focus {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), inset 0 -2px 4px rgba(255, 255, 255, 0.05);
+  }
 
   /* =========================================================
      2. CARDS MÉDIOS: .card-3d (Saltado para fora)
@@ -140,14 +144,15 @@
   .line-gradient-after {
     position: relative;
   }
-  
+
   .line-gradient-after::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 2px; /* Espessura da linha */
+    height: 2px;
+    /* Espessura da linha */
     background: linear-gradient(90deg, transparent 0%, #6058FE 33.33%, #04C1CF 66.66%, transparent 100%);
   }
 }
@@ -161,6 +166,7 @@
 ::view-transition-old(root) {
   z-index: 1;
 }
+
 ::view-transition-new(root) {
   z-index: 9999;
 }
@@ -168,6 +174,7 @@
 html:not(.dark)::view-transition-old(root) {
   z-index: 9999;
 }
+
 html:not(.dark)::view-transition-new(root) {
   z-index: 1;
 }

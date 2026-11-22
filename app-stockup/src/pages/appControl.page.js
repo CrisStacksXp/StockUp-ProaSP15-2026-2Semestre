@@ -28,7 +28,7 @@ const links = [
         ].map(link => new LinkComponent({
             href: link.href,
             iconLeft: link.icon,
-            className: 'control-3d-inset control-3d-inset p-3 text-xl transition-transform active:scale-95',
+            className: 'control-3d-inset p-3 text-xl transition-transform active:scale-95',
         }).render()).join('');
 
         return /*html*/`
@@ -53,8 +53,8 @@ const links = [
                     type: 'text',
                     placeholder: 'Busque uma funcionalidade...',
                     name: 'nome',
-                    className: 'control-3d control-3d-hover control-3d-focus',
-                    iconRight: 'ph ph-user p-2 bg-obsidian-300 text-mist-100 rounded-full',
+                    className: 'control-3d-inset outline-none p-4',
+                    iconRight: 'ph ph-user p-4 bg-obsidian-300 text-mist-100 rounded-full',
                     error: '',
                 }).render()}
 
