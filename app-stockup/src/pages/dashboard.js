@@ -7,42 +7,66 @@ export class DashboardPage {
     }
 
     render() {
+
+
+    const card = [
+        {
+            icon: 'ph ph-coins',
+            title: 'Vendas de hoje',
+            content: '5.291,47',
+            porcent: 0,
+        },
+        {
+            icon: 'ph ph-shopping-cart',
+            title: 'Total de produtos vendidos',
+            content: '',
+            porcent: 0,
+        },
+    ].map(card => /*html*/`
+        <section class="card-3d p-4">
+            <h2 class="flex justify-center items-center w-fit text-2xl p-4 line-gradient-after ">
+                <i class="${card.icon}"></i>
+                ${card.title}
+            </h2>
+
+            <div class="p-4">
+
+            </div>
+        </section>
+    `).join('');
+    
     return /*html*/`
-        <main class="bg-mist-100 p-6">
-            <h1 class="text-3xl font-bold">
-                Dashboard
-            </h1>
+        <main class="bg-mist-100">
+            <section class="card-3d p-4">
+                <h2 class="flex justify-center items-center w-fit text-2xl p-4 line-gradient-after">
+                    <i class="ph ph-chart-pie-slice"></i>
+                    Vendas dos ultimos 7 dias
+                </h2>
 
-            <p>
-                Bem-vindo ao StockUp!
-            </p>
+                <div class="p-4">
 
-            <button class="control-3d cursor-pointer">
-                Click-me
-            </button>
+                </div>
+            </section>
 
-            <input type="text" name="" id="" class="control-3d" placeholder="Digite algo..." />
-              <a class="control-3d text-gray-400">
-              <i class="ph ph-house-line text-2xl"></i>
+            <section class="card-3d p-4">
+                <h2 class="flex justify-center items-center w-fit text-2xl p-4 line-gradient-after">
+                    <i class="ph ph-package"></i>
 
-              Tag ancora
-              
-              </a>
-            ${new ButtonComponent({
-                label: 'Clique aqui',
-                iconLeft: 'ph ph-plus',
-                fullWidth: false,
-                className: 'gap-2',
-            }).render()}
+                    Visão geral do estoque
+                </h2>
+            </section>
+            ${card}
 
-            ${new TextBoxComponent({
-                type: 'text',
-                placeholder: 'Digite seu nome...',
-                label: 'Nome',
-                name: 'nome',
-                iconLeft: 'ph ph-user',
-                error: '',
-            }).render()}
+            <section class="card-3d p-4">
+                <h2 class="line-gradient-after flex justify-center items-center w-fit text-2xl p-4">
+                    <i class="ph ph-chart-line-up"></i>
+                    Categorias mais vendidas
+                </h2>
+
+                <div class="p-4">
+                </div>
+            </section>
+
         </main>
     `;
     }

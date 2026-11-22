@@ -30,7 +30,7 @@ export class MenuComponent {
     ];
 
     return /*html*/`
-        <aside class="z-10 bg-mist-100 flex justify-center items-center flex-col gap-4 w-80 h-screen p-8 border-r border-gray-300 fixed top-0 right-0">
+        <aside class="z-10 bg-mist-100 flex justify-center items-center flex-col gap-4 w-80 h-screen p-8 -obsidian-300 fixed top-0 right-0">
 
           <h2 class="font-jura text-7xl px-2 py-1">
             Olá

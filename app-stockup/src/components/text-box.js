@@ -32,7 +32,6 @@ export class TextBoxComponent {
   render() {
     // Classes para o container principal do input
     const inputClasses = [
-      'control-3d',
       'w-full',
       'justify-start',
       'cursor-text',
@@ -57,7 +56,7 @@ export class TextBoxComponent {
     const requiredAttr = this.required ? 'required' : '';
 
     return /* html */ `
-      <div class="flex flex-col gap-1.5 w-full font-sans">
+      <div class="flex flex-col gap-1.5 w-full max-w-4xl text-lg">
         ${
           this.label
             ? `<label class="text-sm font-medium text-gray-700 dark:text-gray-300" ${

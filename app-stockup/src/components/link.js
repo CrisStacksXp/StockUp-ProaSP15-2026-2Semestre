@@ -25,7 +25,6 @@ export class LinkComponent {
 
   render() {
     const classes = [
-      'control-3d',
       'no-underline',
       this.className,
     ]
