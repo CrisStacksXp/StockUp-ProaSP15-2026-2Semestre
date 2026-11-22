@@ -36,7 +36,7 @@ export class DashboardPage {
     `).join('');
     
     return /*html*/`
-        <main class="bg-mist-100">
+        <main>
             <section class="card-3d p-4">
                 <h2 class="flex justify-center items-center w-fit text-2xl p-4 line-gradient-after">
                     <i class="ph ph-chart-pie-slice"></i>

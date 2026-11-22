@@ -151,3 +151,23 @@
     background: linear-gradient(90deg, transparent 0%, #6058FE 33.33%, #04C1CF 66.66%, transparent 100%);
   }
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html:not(.dark)::view-transition-old(root) {
+  z-index: 9999;
+}
+html:not(.dark)::view-transition-new(root) {
+  z-index: 1;
+}

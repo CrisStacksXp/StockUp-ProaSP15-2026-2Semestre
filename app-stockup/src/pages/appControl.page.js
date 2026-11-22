@@ -9,13 +9,16 @@ import { MenuComponent } from "../components/menu.js";
 
 import { DashboardPage } from "./dashboard.js";
 
+import { initThemeToggle } from "../util/theme.util.js";
+
 export class AppControlPage {
     constructor() {
 
     }
 
     render() {
-
+        
+        initThemeToggle()
 const links = [
             { icon: 'ph ph-house-line', label: 'Dashboard', href: '/app' },
             { icon: 'ph ph-package', label: 'Produtos', href: '/app/products' },
@@ -30,7 +33,7 @@ const links = [
 
         return /*html*/`
 
-        <div class="bg-mist-100 w-screen min-h-screen py-4 px-16">
+        <div class="bg-mist-100 dark:bg-obsidian-300 w-screen min-h-screen py-4 px-16 transition-colors duration-300">
 
             <header class="flex justify-between items-center text-3xl font-bold mb-4">
 
@@ -56,8 +59,9 @@ const links = [
                 }).render()}
 
                <div class="z-20 flex gap-4 text-2xl [&>button]:cursor-pointer">
-                    <button class="control-3d control-3d-hover p-2 flex items-center justify-center">
-                        <i class="ph ph-sun"></i>
+                    <button onclick="toggleTheme(event)" class="control-3d control-3d-hover p-2 flex items-center justify-center cursor-pointer">
+                        <i class="ph ph-sun dark:hidden"></i>
+                        <i class="ph ph-moon hidden dark:block"></i>
                     </button>
                     <button class="control-3d control-3d-hover p-2 flex items-center justify-center">
                         <i class="ph ph-list"></i>
