@@ -1,73 +1,115 @@
-import { ButtonComponent } from '../components/button.js';
-import { TextBoxComponent } from '../components/text-box.js';
+import {
+    createCharts,
+    mountCharts,
+    destroyCharts,
+} from '../components/chart.component.js';
+
+const DIAS_SEMANA = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 
 export class DashboardPage {
     constructor() {
+        this.charts = createCharts([
+            {
+                type: 'area',
+                height: 260,
+                categories: DIAS_SEMANA,
+                series: [{
+                    name: 'Vendas (R$)',
+                    data: [320, 480, 410, 620, 590, 810, 740],
+                }],
+                options: {
+                    chart: { toolbar: { show: false }, background: 'transparent' },
+                    colors: ['#10b981'],
+                    stroke: { curve: 'smooth', width: 2 },
+                    dataLabels: { enabled: false },
+                    grid: { borderColor: 'rgba(148, 163, 184, 0.5)' },
+                },
+            },
+            {
+                type: 'donut',
+                height: 300,
+                series: [44, 25, 19, 12],
+                options: {
+                    chart: { background: 'transparent' },
+                    labels: ['Eletrônicos', 'Casa', 'Vestuário', 'Outros'],
+                    colors: ['#10b981', '#38bdf8', '#a78bfa', '#fbbf24'],
+                    legend: { position: 'bottom' },
+                    dataLabels: { enabled: true },
+                },
+            },
+        ]);
 
+        this.estoqueChart = this.charts[1];
     }
 
     render() {
-
-
-    const card = [
-        {
-            icon: 'ph ph-coins',
-            title: 'Vendas de hoje',
-            content: '5.291,47',
-            porcent: 0,
-        },
-        {
-            icon: 'ph ph-shopping-cart',
-            title: 'Total de produtos vendidos',
-            content: '',
-            porcent: 0,
-        },
-    ].map(card => /*html*/`
-        <section class="card-3d p-4">
-            <h2 class="flex justify-center items-center w-fit text-2xl p-4 line-gradient-after ">
-                <i class="${card.icon}"></i>
-                ${card.title}
-            </h2>
-
-            <div class="p-4">
-
-            </div>
-        </section>
-    `).join('');
-    
-    return /*html*/`
-        <main>
-            <section class="card-3d p-4">
-                <h2 class="flex justify-center items-center w-fit text-2xl p-4 line-gradient-after">
-                    <i class="ph ph-chart-pie-slice"></i>
-                    Vendas dos ultimos 7 dias
+        const card = [
+            {
+                icon: 'ph ph-coins',
+                title: 'Vendas de hoje',
+                content: 'R$5.291,47',
+                porcent: 7,
+            },
+            {
+                icon: 'ph ph-shopping-cart',
+                title: 'Total de produtos vendidos',
+                content: '342',
+                porcent: 15,
+            },
+        ].map(card => /*html*/`
+            <section class="card-3d flex justify-center items-start flex-col gap-4 p-4">
+                <h2 class="flex justify-start items-center gap-4 w-fit text-3xl p-4 line-gradient-after ">
+                    <i class="${card.icon}"></i>
+                    ${card.title}
                 </h2>
-
+                <p class="text-5xl text-gray-500 text-center">${card.content}</p>
                 <div class="p-4">
-
+                    <span class="text-2xl text-emerald-500">
+                        + %${card.porcent}
+                    </span>
                 </div>
             </section>
+        `).join('');
 
-            <section class="card-3d p-4">
-                <h2 class="flex justify-center items-center w-fit text-2xl p-4 line-gradient-after">
-                    <i class="ph ph-package"></i>
+        return /*html*/`
+            <main class="space-y-4">
+                <section class="card-3d p-4">
+                    <h2 class="flex justify-center items-center gap-4 w-fit text-2xl p-4 line-gradient-after">
+                        <i class="ph ph-chart-line-up"></i>
+                        Vendas dos últimos 7 dias
+                    </h2>
+                    ${this.charts[0].render()}
+                </section>
 
-                    Visão geral do estoque
-                </h2>
-            </section>
-            ${card}
+                <section class="card-3d p-4">
+                    <h2 class="flex justify-center items-center gap-4 w-fit text-3xl p-4 line-gradient-after">
+                        <i class="ph ph-package"></i>
+                        Visão geral do estoque
+                    </h2>
+                </section>
 
-            <section class="card-3d p-4">
-                <h2 class="line-gradient-after flex justify-center items-center w-fit text-2xl p-4">
-                    <i class="ph ph-chart-line-up"></i>
-                    Categorias mais vendidas
-                </h2>
+                <div class="grid gap-4 md:grid-cols-2">${card}</div>
 
-                <div class="p-4">
-                </div>
-            </section>
+                <section class="card-3d p-4">
+                    <h2 class="line-gradient-after flex justify-center items-center gap-4 w-fit text-3xl p-4">
+                        <i class="ph ph-chart-pie-slice"></i>
+                        Categorias mais vendidas
+                    </h2>
+                    ${this.charts[1].render()}
+                </section>
+            </main>
+        `;
+    }
 
-        </main>
-    `;
+    mount(root = document) {
+        mountCharts(this.charts, root);
+    }
+
+    destroy() {
+        destroyCharts(this.charts);
+    }
+
+    updateStock(patch) {
+        this.estoqueChart.update(patch);
     }
 }

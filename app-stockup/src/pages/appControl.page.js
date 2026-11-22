@@ -1,30 +1,24 @@
 import { appRoutes } from "../util/router/app.router.js";
-
 import { ButtonComponent } from "../components/button.js";
 import { TextBoxComponent } from "../components/text-box.js";
 import { Navigation } from "../components/navigation.js";
 import { LinkComponent } from "../components/link.js";
-
 import { MenuComponent } from "../components/menu.js";
-
 import { DashboardPage } from "./dashboard.js";
-
 import { initThemeToggle } from "../util/theme.util.js";
 
 export class AppControlPage {
     constructor() {
-
+        this.dashboardPage = new DashboardPage();
     }
 
     render() {
-        
-        initThemeToggle()
-const links = [
-            { icon: 'ph ph-house-line', label: 'Dashboard', href: '/app' },
-            { icon: 'ph ph-package', label: 'Produtos', href: '/app/products' },
-            { icon: 'ph ph-plus', label: 'Nova venda', href: '/app/sales/new' },
-            { icon: 'ph ph-arrow-square-in', label: 'Entrada', href: '/app/stock/entry' },
-            { icon: 'ph ph-gear-six', label: 'Configurações', href: '/app/settings' }
+        const links = [
+            { icon: 'ph ph-house-line', label: 'Dashboard', href: '#' },
+            { icon: 'ph ph-package', label: 'Produtos', href: '#' },
+            { icon: 'ph ph-plus', label: 'Nova venda', href: '#' },
+            { icon: 'ph ph-arrow-square-in', label: 'Entrada', href: '#' },
+            { icon: 'ph ph-gear-six', label: 'Configurações', href: '#' }
         ].map(link => new LinkComponent({
             href: link.href,
             iconLeft: link.icon,
@@ -32,21 +26,10 @@ const links = [
         }).render()).join('');
 
         return /*html*/`
-
         <div class="bg-mist-100 dark:bg-obsidian-300 w-screen min-h-screen py-4 px-16 transition-colors duration-300">
-
             <header class="flex justify-between items-center text-3xl font-bold mb-4">
-
-                <a href="/app" 
-                    data-link 
-                    class="text-3xl font-bold text-gray-800 hover:text-emerald-400 transition-colors"
-                >
-                    <img 
-                    src="Logo_StockUp.svg" 
-                    alt=""
-                    class="w-9 h-9"
-                    />
-                
+                <a href="/app" data-link class="text-3xl font-bold text-gray-800 hover:text-emerald-400 transition-colors">
+                    <img src="Logo_StockUp.svg" alt="" class="w-9 h-9"/>
                 </a>
 
                 ${new TextBoxComponent({
@@ -67,7 +50,6 @@ const links = [
                         <i class="ph ph-list"></i>
                     </button>
                 </div>
-
             </header>
 
             <section class="w-full max-w-7xl mx-auto flex-1 pb-24">
@@ -80,17 +62,28 @@ const links = [
                 </p>
 
                 <div class="mt-4">
-                    ${new DashboardPage().render()}
+                    ${this.dashboardPage.render()}
                 </div> 
             </section>
 
             <nav class="flex justify-center items-center fixed bottom-4 left-0 w-full">
-                <div class="card-3d flex justify-center enter items-center gap-6 md:gap-9 py-3 px-6  bottom-4 left-1/2 z-30 max-w-xl w-[90%] rounded-full shadow-2xl">
+                <div class="card-3d flex justify-center enter items-center gap-6 md:gap-9 py-3 px-6 bottom-4 left-1/2 z-30 max-w-xl w-[90%] rounded-full shadow-2xl">
                     ${links}
                 </div>
             </nav> 
-
         </div>
     `;
+    }
+
+    mount(root = document) {
+        initThemeToggle();
+
+        this.dashboardPage?.mount?.(root);
+    }
+
+    destroy() {
+        if (this.dashboardPage && typeof this.dashboardPage.destroy === 'function') {
+            this.dashboardPage.destroy();
+        }
     }
 }

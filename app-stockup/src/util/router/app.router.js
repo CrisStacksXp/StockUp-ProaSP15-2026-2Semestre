@@ -1,20 +1,20 @@
-import { DashboardPage } from "../../pages/dashboard.js";
+import { AppControlPage } from "../../pages/appControl.page.js";
 import { Products } from "../../pages/products.js";
 
 export const appRoutes = [
     {
-        path: '/dashboard',
+        path: '/app',
         label: 'Dashboard',
         title: 'Dashboard — StockUp',
-        component: () => new Dashboard().render(),
+        component: () => new AppControlPage(),
         protected: true,
-        hideChrome: false // Mostra a navegação global do app
+        hideChrome: false 
     },
     {
-        path: '/products',
+        path: '/app/products',
         label: 'Produtos',
         title: 'Produtos — StockUp',
-        component: () => new Products().render(),
+        component: () => new Products(),
         protected: true,
         hideChrome: false
     }

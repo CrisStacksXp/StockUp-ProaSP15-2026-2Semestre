@@ -21,8 +21,12 @@ export class Router {
             ({ path }) => path === currentPath
         );
 
-        // Limpa animações e listeners da página anterior, quando existirem
-        this.currentComponent?.destroy?.();
+        // Limpa animações, listeners e instâncias de gráficos da página anterior
+        try {
+            this.currentComponent?.destroy?.();
+        } catch (error) {
+            console.error('[Router] Falha ao desmontar a página anterior:', error);
+        }
         this.currentComponent = null;
 
         if (!route) {
@@ -51,7 +55,9 @@ export class Router {
 
         if (typeof component !== 'string') {
             this.currentComponent = component;
-            component.mount?.();
+            // Repassa o container como escopo: evita buscas globais e garante
+            // que os gráficos sejam montados depois que o HTML está no DOM.
+            component.mount?.(this.app);
         }
 
         window.scrollTo(0, 0);
