@@ -1,6 +1,6 @@
 import { AboutStockUp } from '../../pages/about-stockUp/about-stockUp.js';
-import { Login } from '../../pages/login/login.js';
-import { Register } from '../../pages/register/register.js';
+import { Login } from '../../pages/login-register/login.js';
+import { Register } from '../../pages/login-register/register.js';
 
 import { appRoutes } from './app.router.js';
 
@@ -17,15 +17,17 @@ const publicRoutes = [
         path: '/login',
         label: 'Login',
         title: 'Login — StockUp',
-        component: () => new Login().render(),
-        protected: false
+        component: () => new Login(),
+        protected: false,
+        guestOnly: true
     },
     {
         path: '/register',
         label: 'Cadastro',
         title: 'Cadastro — StockUp',
-        component: () => new Register().render(),
-        protected: false
+        component: () => new Register(),
+        protected: false,
+        guestOnly: true
     },
 ];
 

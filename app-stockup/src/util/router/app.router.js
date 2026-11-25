@@ -1,4 +1,4 @@
-import { AppControlPage } from "../../pages/appControl.page.js";
+import { AppControlPage } from "../../pages/app-control.page.js";
 import { Products } from "../../pages/products.js";
 
 export const appRoutes = [

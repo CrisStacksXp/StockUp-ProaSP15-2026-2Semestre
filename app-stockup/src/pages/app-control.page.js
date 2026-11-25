@@ -49,6 +49,14 @@ export class AppControlPage {
                     <button class="control-3d control-3d-hover p-2 flex items-center justify-center">
                         <i class="ph ph-list"></i>
                     </button>
+                    <button
+                        type="button"
+                        data-action="logout"
+                        aria-label="Sair da conta"
+                        class="control-3d control-3d-hover p-2 flex items-center justify-center"
+                    >
+                        <i class="ph ph-sign-out"></i>
+                    </button>
                 </div>
             </header>
 

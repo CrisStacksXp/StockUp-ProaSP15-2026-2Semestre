@@ -1,3 +1,5 @@
+import { isAuthenticated, signIn, signOut } from './auth.util.js';
+
 export class Router {
 
     constructor(routes) {
@@ -13,10 +15,33 @@ export class Router {
         this.render();
     }
 
+    replace(path) {
+        history.replaceState({}, '', path);
+
+        this.render();
+    }
+
+    /**
+     * Para onde o usuário deve ir depois de entrar.
+     * Respeita o parâmetro `next` criado quando uma rota protegida bloqueia o acesso.
+     */
+    getPostLoginPath() {
+        const next = new URLSearchParams(window.location.search).get('next');
+
+        if (!next || !next.startsWith('/') || next.startsWith('//')) {
+            return '/app';
+        }
+
+        const pathname = next.split('?')[0];
+        if (pathname === '/login' || pathname === '/register') {
+            return '/app';
+        }
+
+        return next;
+    }
+
     render() {
-
         const currentPath = window.location.pathname;
-
         const route = this.routes.find(
             ({ path }) => path === currentPath
         );
@@ -35,6 +60,21 @@ export class Router {
             this.app.innerHTML = `
                 <h1>Página não encontrada!</h1>
             `;
+            return;
+        }
+
+        const authenticated = isAuthenticated();
+
+        // Rota do painel sem sessão: guarda o destino original e abre o login.
+        if (route.protected && !authenticated) {
+            const next = currentPath + window.location.search;
+            this.replace(`/login?next=${encodeURIComponent(next)}`);
+            return;
+        }
+
+        // Já autenticado não deve ficar preso em login/cadastro.
+        if (route.guestOnly && authenticated) {
+            this.replace(this.getPostLoginPath());
             return;
         }
 
@@ -64,8 +104,15 @@ export class Router {
     }
 
     init() {
-
         document.addEventListener('click', (event) => {
+
+            const action = event.target.closest('[data-action="logout"]');
+            if (action) {
+                event.preventDefault();
+                signOut();
+                this.navigate('/');
+                return;
+            }
 
             const link = event.target.closest('[data-link]');
 
@@ -76,6 +123,25 @@ export class Router {
             const path = link.getAttribute('href');
 
             this.navigate(path);
+        });
+
+        // Login e cadastro são formulários declarativos: o roteador cuida da
+        // sessão e do redirecionamento, sem acoplar as páginas à instância dele.
+        document.addEventListener('submit', (event) => {
+            const form = event.target.closest('form[data-auth]');
+
+            if (!form) return;
+
+            event.preventDefault();
+
+            const kind = form.getAttribute('data-auth');
+            if (kind !== 'login' && kind !== 'register') return;
+
+            const email = form.elements.namedItem('email')?.value?.trim() || '';
+            const name = form.elements.namedItem('name')?.value?.trim() || '';
+
+            signIn({ email, name });
+            this.navigate(this.getPostLoginPath());
         });
 
         window.addEventListener('popstate', () => {
