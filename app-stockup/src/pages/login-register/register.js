@@ -60,9 +60,3 @@ export class Register {
         }).render();
     }
 }
-
-
-document.body.innerHTML = /*html*/`
-
-
-`

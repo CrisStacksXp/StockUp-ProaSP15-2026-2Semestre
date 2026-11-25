@@ -1,7 +1,5 @@
 import './style.css';
 
-import { Navigation } from './components/navigation.js';
-
 import { Router } from './util/router.util.js';
 import { routes } from './util/router/public.routes.js';
 

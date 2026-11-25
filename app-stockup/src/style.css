@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Jura:wght@300..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* As fontes são carregadas via <link> no index.html para evitar waterfall. */
 
 @source "../index.html";
 @source "./**/*.{html,js,jsx,ts,tsx}";
@@ -17,8 +16,31 @@
   --color-obsidian-200: #1c1e22;
   --color-obsidian-300: #131518;
 
-  --font-sans: 'Poppins', sans-serif;
+  /* Inter: texto geral | Jura: títulos/subtítulos | Poppins: controles/detalhes */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Jura', 'Inter', sans-serif;
+  --font-ui: 'Poppins', 'Inter', sans-serif;
   --font-jura: 'Jura', sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 15% -10%, rgba(255, 255, 255, 0.04), transparent 45%),
+      radial-gradient(circle at 85% 110%, rgba(0, 0, 0, 0.75), transparent 55%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  button, input, select, textarea, label {
+    font-family: var(--font-ui);
+  }
 }
 
 @layer components {
@@ -27,14 +49,22 @@
      1. CORINGA INTERATIVO: .control-3d (Saltado para fora)
      ========================================================= */
   .control-3d {
-    @apply inline-flex items-center justify-center px-4 py-2 rounded-full font-medium transition-all duration-200 ease-out;
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-full font-medium;
     @apply bg-mist-100 border border-white text-black;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15), inset 0 -3px 4px rgba(255, 255, 255, 0.9);
   }
 
   .dark .control-3d {
-    @apply bg-obsidian-100 border border-white/10 text-gray-100;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 -2px 4px rgba(255, 255, 255, 0.08);
+    @apply bg-obsidian-100 text-white;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(0, 0, 0, 0.35));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.85),
+      0 10px 20px rgba(0, 0, 0, 0.75),
+      0 2px 4px rgba(0, 0, 0, 0.9);
   }
 
   .control-3d-hover:hover,
@@ -45,16 +75,14 @@
 
   .dark .control-3d-hover:hover,
   .dark .control-3d-focus:focus {
-    box-shadow: inset 0 -2px 5px rgba(255, 255, 255, 0.06), inset 0 3px 8px rgba(0, 0, 0, 0.7);
-  }
-
-  .dark .control-3d-hover:hover,
-  .dark .control-3d-focus {
-    box-shadow: inset 0 -2px 5px rgba(255, 255, 255, 0.06), inset 0 3px 8px rgba(0, 0, 0, 0.7);
+    box-shadow:
+      inset 0 2px 6px rgba(0, 0, 0, 0.95),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      0 4px 8px rgba(0, 0, 0, 0.7);
   }
 
   .control-3d-active:active {
-    @apply translate-y-[2px];
+    transform: translate3d(0, 1.5px, 0) scale(0.985);
   }
 
 
@@ -62,38 +90,56 @@
      1.1. CORINGA INTERATIVO INSET: .control-3d-inset (Afundado)
      ========================================================= */
   .control-3d-inset {
-    @apply inline-flex items-center justify-center px-4 py-2 rounded-full font-medium transition-all duration-200 ease-out;
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-full font-medium;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
     @apply bg-mist-100 border border-white text-black;
-    box-shadow: inset 0 4px 4px black, inset 0 -4px 4px white;
+    box-shadow: inset 0 4px 4px rgba(0, 0, 0, 1), inset 0 -4px 4px rgba(255, 255, 255, 1);
   }
 
   .control-3d-inset:hover,
   .control-3d-inset:focus {
-    box-shadow: 0 4px 8px rgb(0, 0, 0), inset 0 -3px 4px rgb(255, 255, 255);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 1), inset 0 -3px 4px rgba(255, 255, 255, 1);
   }
 
   .dark .control-3d-inset {
-    @apply bg-obsidian-100 border border-white/5 text-gray-100;
-    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 1), inset 0 -2px 4px rgba(255, 255, 255, 0.04);
+    @apply bg-obsidian-100 text-white;
+    border: 1px solid rgba(0, 0, 0, 0.9);
+    box-shadow:
+      inset 0 5px 10px rgba(0, 0, 0, 0.95),
+      inset 0 -2px 4px rgba(255, 255, 255, 0.10),
+      0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
   .dark .control-3d-inset:hover,
   .dark .control-3d-inset:focus {
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), inset 0 -2px 4px rgba(255, 255, 255, 0.05);
+    box-shadow:
+      0 6px 14px rgba(0, 0, 0, 0.85),
+      inset 0 3px 8px rgba(0, 0, 0, 0.85),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.14);
   }
+
 
   /* =========================================================
      2. CARDS MÉDIOS: .card-3d (Saltado para fora)
      ========================================================= */
   .card-3d {
-    @apply p-6 rounded-3xl transition-all duration-300;
+    @apply p-6 rounded-3xl;
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
     @apply bg-mist-100 border border-white text-black;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15), inset 0 -8px 12px rgba(255, 255, 255, 0.9);
   }
 
   .dark .card-3d {
-    @apply bg-obsidian-200 border border-white/10 text-gray-100;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), inset 0 -3px 6px rgba(255, 255, 255, 0.06);
+    @apply bg-obsidian-200 text-white;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.45));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.9),
+      0 18px 34px rgba(0, 0, 0, 0.85),
+      0 4px 10px rgba(0, 0, 0, 0.7);
   }
 
 
@@ -101,14 +147,20 @@
      2.1. CARDS MÉDIOS INSET: .card-3d-inset (Afundado)
      ========================================================= */
   .card-3d-inset {
-    @apply p-6 rounded-3xl transition-all duration-300;
+    @apply p-6 rounded-3xl;
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
     @apply bg-mist-100 border border-white/50 text-black;
     box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.2), inset 0 -4px 6px rgba(255, 255, 255, 0.9);
   }
 
   .dark .card-3d-inset {
-    @apply bg-obsidian-200 border border-white/5 text-gray-100;
-    box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.8), inset 0 -3px 6px rgba(255, 255, 255, 0.05);
+    @apply bg-obsidian-200 text-white;
+    border: 1px solid rgba(0, 0, 0, 0.85);
+    box-shadow:
+      inset 0 10px 22px rgba(0, 0, 0, 0.95),
+      inset 0 -3px 6px rgba(255, 255, 255, 0.08),
+      0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
 
@@ -116,14 +168,22 @@
      3. GRANDES SEÇÕES: .section-3d (Saltado para fora)
      ========================================================= */
   .section-3d {
-    @apply p-8 rounded-[2.5rem] transition-all duration-300;
+    @apply p-8 rounded-[2.5rem];
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
     @apply bg-mist-300 border-2 border-white text-black;
     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15), inset 0 -6px 12px rgba(255, 255, 255, 0.8);
   }
 
   .dark .section-3d {
-    @apply bg-obsidian-300 border border-white/10 text-white;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 -4px 10px rgba(255, 255, 255, 0.05);
+    @apply bg-obsidian-300 text-white;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.55));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.20),
+      inset 0 -5px 0 rgba(0, 0, 0, 0.9),
+      0 28px 55px rgba(0, 0, 0, 0.9),
+      0 8px 16px rgba(0, 0, 0, 0.75);
   }
 
 
@@ -131,14 +191,20 @@
      3.1. GRANDES SEÇÕES INSET: .section-3d-inset (Afundado)
      ========================================================= */
   .section-3d-inset {
-    @apply p-8 rounded-[2.5rem] transition-all duration-300;
+    @apply p-8 rounded-[2.5rem];
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
     @apply bg-mist-300 border-2 border-white/60 text-black;
     box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.25), inset 0 -6px 12px rgba(255, 255, 255, 0.9);
   }
 
   .dark .section-3d-inset {
-    @apply bg-obsidian-300 border border-white/5 text-white;
-    box-shadow: inset 0 16px 32px rgba(0, 0, 0, 0.9), inset 0 -6px 12px rgba(255, 255, 255, 0.05);
+    @apply bg-obsidian-300 text-white;
+    border: 1px solid rgba(0, 0, 0, 0.9);
+    box-shadow:
+      inset 0 18px 36px rgba(0, 0, 0, 0.95),
+      inset 0 -6px 12px rgba(255, 255, 255, 0.07),
+      0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
   .line-gradient-after {
@@ -152,14 +218,14 @@
     left: 0;
     width: 100%;
     height: 2px;
-    /* Espessura da linha */
     background: linear-gradient(90deg, transparent 0%, #6058FE 33.33%, #04C1CF 66.66%, transparent 100%);
   }
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
+  animation-duration: 750ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   mix-blend-mode: normal;
 }
 

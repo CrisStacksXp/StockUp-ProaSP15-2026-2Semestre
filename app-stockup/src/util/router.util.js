@@ -6,6 +6,15 @@ export class Router {
         this.routes = routes;
 
         this.app = document.querySelector('#content');
+
+        // Recupera a casca do app se algum módulo terceirizado/recente tiver
+        // sobrescrito o body durante a importação das rotas.
+        if (!this.app) {
+            const root = document.querySelector('#app') ?? document.body;
+            root.innerHTML = '<div id="center"><div id="content"></div></div>';
+            this.app = document.querySelector('#content');
+        }
+
         this.currentComponent = null;
     }
 

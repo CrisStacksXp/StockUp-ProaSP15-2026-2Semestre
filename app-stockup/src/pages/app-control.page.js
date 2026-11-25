@@ -1,9 +1,5 @@
-import { appRoutes } from "../util/router/app.router.js";
-import { ButtonComponent } from "../components/button.js";
 import { TextBoxComponent } from "../components/text-box.js";
-import { Navigation } from "../components/navigation.js";
 import { LinkComponent } from "../components/link.js";
-import { MenuComponent } from "../components/menu.js";
 import { DashboardPage } from "./dashboard.js";
 import { initThemeToggle } from "../util/theme.util.js";
 
@@ -14,14 +10,16 @@ export class AppControlPage {
 
     render() {
         const links = [
-            { icon: 'ph ph-house-line', label: 'Dashboard', href: '#' },
-            { icon: 'ph ph-package', label: 'Produtos', href: '#' },
+            { icon: 'ph ph-house-line', label: 'Dashboard', href: '/app' },
+            { icon: 'ph ph-package', label: 'Produtos', href: '/app/products' },
             { icon: 'ph ph-plus', label: 'Nova venda', href: '#' },
             { icon: 'ph ph-arrow-square-in', label: 'Entrada', href: '#' },
             { icon: 'ph ph-gear-six', label: 'Configurações', href: '#' }
         ].map(link => new LinkComponent({
             href: link.href,
             iconLeft: link.icon,
+            ariaLabel: link.label,
+            data: link.href === '#' ? {} : { link: '' },
             className: 'control-3d-inset p-3 text-xl transition-transform active:scale-95',
         }).render()).join('');
 
@@ -61,11 +59,11 @@ export class AppControlPage {
             </header>
 
             <section class="w-full max-w-7xl mx-auto flex-1 pb-24">
-                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white">
+                <h1 class="font-display text-4xl md:text-6xl font-semibold text-gray-900 dark:text-white">
                     Olá, Usuário!
                 </h1>
 
-                <p class="text-xl md:text-2xl mt-2 text-gray-600 dark:text-gray-300">
+                <p class="font-sans text-xl md:text-2xl mt-2 text-gray-600 dark:text-white/70">
                     Confira o resumo do seu negócio hoje.
                 </p>
 

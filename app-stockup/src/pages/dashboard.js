@@ -58,11 +58,11 @@ export class DashboardPage {
             },
         ].map(card => /*html*/`
             <section class="card-3d flex justify-center items-start flex-col gap-4 p-4">
-                <h2 class="flex justify-start items-center gap-4 w-fit text-3xl p-4 line-gradient-after ">
-                    <i class="${card.icon}"></i>
+                <h2 class="font-display flex justify-start items-center gap-4 w-fit text-3xl p-4 line-gradient-after ">
+                    <i class="${card.icon}"></i
                     ${card.title}
                 </h2>
-                <p class="text-5xl text-gray-500 text-center">${card.content}</p>
+                <p class="font-display text-5xl text-gray-500 text-center dark:text-white/75">${card.content}</p>
                 <div class="p-4">
                     <span class="text-2xl text-emerald-500">
                         + %${card.porcent}
@@ -74,7 +74,7 @@ export class DashboardPage {
         return /*html*/`
             <main class="space-y-4">
                 <section class="card-3d p-4">
-                    <h2 class="flex justify-center items-center gap-4 w-fit text-2xl p-4 line-gradient-after">
+                    <h2 class="font-display flex justify-center items-center gap-4 w-fit text-2xl p-4 line-gradient-after">
                         <i class="ph ph-chart-line-up"></i>
                         Vendas dos últimos 7 dias
                     </h2>
@@ -82,7 +82,7 @@ export class DashboardPage {
                 </section>
 
                 <section class="card-3d p-4">
-                    <h2 class="flex justify-center items-center gap-4 w-fit text-3xl p-4 line-gradient-after">
+                    <h2 class="font-display flex justify-center items-center gap-4 w-fit text-3xl p-4 line-gradient-after">
                         <i class="ph ph-package"></i>
                         Visão geral do estoque
                     </h2>
@@ -91,7 +91,7 @@ export class DashboardPage {
                 <div class="grid gap-4 md:grid-cols-2">${card}</div>
 
                 <section class="card-3d p-4">
-                    <h2 class="line-gradient-after flex justify-center items-center gap-4 w-fit text-3xl p-4">
+                    <h2 class="font-display line-gradient-after flex justify-center items-center gap-4 w-fit text-3xl p-4">
                         <i class="ph ph-chart-pie-slice"></i>
                         Categorias mais vendidas
                     </h2>
