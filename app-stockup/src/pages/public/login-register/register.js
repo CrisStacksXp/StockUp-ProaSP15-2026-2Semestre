@@ -1,11 +1,20 @@
-import { TextBoxComponent } from '../../components/text-box.js';
-import { ButtonComponent } from '../../components/button.js';
+import { TextBoxComponent } from '../../../components/text-box.component.js';
+import { ButtonComponent } from '../../../components/button.component.js';
 import { LoginRegisterContainer } from './login-register-container.js';
-import { authservice } from '../../services/auth.services.js';
+import { authservice, AuthService } from '../../services/auth.services.js';
 import { mountAuthForm } from '../../util/auth-form.util.js';
-export class Login {
+export class Register {
     render() {
         const fields = [
+            new TextBoxComponent({
+                type: 'text',
+                name: 'name',
+                label: 'Nome',
+                placeholder: 'Como devemos te chamar?',
+                required: true,
+                className: 'control-3d outline-none',
+                iconRight: 'ph ph-user p-2 bg-obsidian-300 text-mist-100 rounded-full',
+            }).render(),
             new TextBoxComponent({
                 type: 'email',
                 name: 'email',
@@ -19,7 +28,7 @@ export class Login {
                 type: 'password',
                 name: 'password',
                 label: 'Senha',
-                placeholder: 'Digite sua senha',
+                placeholder: 'Crie uma senha',
                 required: true,
                 className: 'control-3d outline-none',
                 iconRight: 'ph ph-keyhole p-2 bg-obsidian-300 text-mist-100 rounded-full',
@@ -28,40 +37,44 @@ export class Login {
 
         const submit = new ButtonComponent({
             type: 'submit',
-            label: 'Entrar',
+            label: 'Criar conta e entrar',
             fullWidth: true,
             className: 'mt-2 flex justify-center gap-2',
             iconRight: 'ph ph-arrow-right',
         }).render();
 
         return new LoginRegisterContainer({
-            title: 'Entrar no StockUp',
-            subtitle: 'Acesse seu painel para acompanhar estoque e vendas.',
+            title: 'Criar sua conta',
+            subtitle: 'Comece a organizar seu estoque em poucos minutos.',
             content: /*html*/ `
-                <form data-auth="login" class="flex flex-col gap-4">
+                <form data-auth="register" class="flex flex-col gap-4">
                     ${fields}
                     ${submit}
                 </form>
             `,
             footer: /*html*/ `
-                Ainda não tem conta?
-                <a href="/register" data-link class="font-semibold text-emerald-600 hover:underline dark:text-emerald-400">
-                    Criar conta
+                Já tem conta?
+                <a href="/login" data-link class="font-semibold text-emerald-600 hover:underline dark:text-emerald-400">
+                    Entrar
                 </a>
             `,
         }).render();
-        }
-        //literalmente copiei e coleikkkk
-        mount(root = document) {
-        return mountAuthForm(root, 'form[data-auth="login"]', 
+    }
+
+    //seguindo a logica do to-do-list
+    // entao ficaria assim 
+    // eu n lembro se era dashboard n(spoiler n era dashboard)
+    mount(root = document){
+        return mountAuthForm(root, 'form[data-auth="register"]', 
             async(values) => { 
+                const name = (values.name ?? '').trim()
                 const email = (values.email ?? '').trim()
                 const password = values.password ?? ''
-                const { error } = await authservice.login(email, password,);
+                const { error } = await authservice.registro(email, password, name);
                 if (error) return error;
+                //esse this podemos tirar em updates futuras, já la na router.util deixa sincronizado
+                this.navigate('/app');
                 return null
             });
         }
-    
-    }
-
+}

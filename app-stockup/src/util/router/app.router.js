@@ -1,21 +1,17 @@
-import { AppControlPage } from "../../pages/app-control.page.js";
-import { Products } from "../../pages/products.js";
+import { AppControlPage } from '../../pages/app/app-control.page.js';
+import { APP_SHELL_ID, getRoutableItems } from './app-navigation.js';
 
-export const appRoutes = [
-    {
-        path: '/app',
-        label: 'Dashboard',
-        title: 'Dashboard — StockUp',
-        component: () => new AppControlPage(),
-        protected: true,
-        hideChrome: false 
-    },
-    {
-        path: '/app/products',
-        label: 'Produtos',
-        title: 'Produtos — StockUp',
-        component: () => new Products(),
-        protected: true,
-        hideChrome: false
-    }
-];
+/**
+ * Todas as rotas do painel usam o mesmo shell (AppControlPage).
+ * O Router detecta o shellId e troca apenas a view interna, preservando
+ * header, menu e navegação inferior.
+ */
+export const appRoutes = getRoutableItems().map(({ path, label, title }) => ({
+    path,
+    label,
+    title,
+    component: () => new AppControlPage(),
+    protected: true,
+    hideChrome: false,
+    shellId: APP_SHELL_ID,
+}));

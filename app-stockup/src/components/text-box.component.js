@@ -1,3 +1,5 @@
+import { toDataAttributes } from '../util/dom.util.js';
+
 export class TextBoxComponent {
   constructor({
     type = 'text',         // 'text' | 'password' | 'email' | 'number' etc.
@@ -30,7 +32,7 @@ export class TextBoxComponent {
   }
 
   render() {
-    // Classes para o container principal do input
+    
     const inputClasses = [
       'w-full',
       'justify-start',
@@ -45,9 +47,7 @@ export class TextBoxComponent {
       .filter(Boolean)
       .join(' ');
 
-    const dataAttributes = Object.entries(this.data)
-      .map(([key, value]) => `data-${key}="${value}"`)
-      .join(' ');
+    const dataAttributes = toDataAttributes(this.data);
 
     const idAttr = this.id ? `id="${this.id}"` : '';
     const nameAttr = this.name ? `name="${this.name}"` : '';
