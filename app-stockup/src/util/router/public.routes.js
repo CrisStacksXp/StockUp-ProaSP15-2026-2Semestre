@@ -1,6 +1,6 @@
-import { AboutStockUp } from '../../pages/about-stockUp/about-stockUp.js';
-import { Login } from '../../pages/login-register/login.js';
-import { Register } from '../../pages/login-register/register.js';
+import { AboutStockUp } from '../../pages/public/about-stockUp/about-stockUp.js';
+import { Login } from '../../pages/public/login-register/login.js';
+import { Register } from '../../pages/public/login-register/register.js';
 
 import { appRoutes } from './app.router.js';
 

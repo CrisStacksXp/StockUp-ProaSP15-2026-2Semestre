@@ -1,3 +1,5 @@
+import { toDataAttributes } from '../util/dom.util.js';
+
 export class ButtonComponent {
   constructor({
     label = '',
@@ -24,7 +26,6 @@ export class ButtonComponent {
   }
 
   render() {
-    // Usamos a nossa classe coringa .control-3d e adicionamos suporte a full-width e classes customizadas
     const classes = [
       'control-3d',
       this.fullWidth ? 'w-full' : '',
@@ -34,9 +35,7 @@ export class ButtonComponent {
       .filter(Boolean)
       .join(' ');
 
-    const dataAttributes = Object.entries(this.data)
-      .map(([key, value]) => `data-${key}="${value}"`)
-      .join(' ');
+    const dataAttributes = toDataAttributes(this.data);
 
     const idAttr = this.id ? `id="${this.id}"` : '';
     const ariaAttr = this.ariaLabel ? `aria-label="${this.ariaLabel}"` : '';

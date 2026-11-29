@@ -1,3 +1,5 @@
+import { toDataAttributes } from '../util/dom.util.js';
+
 export class LinkComponent {
   constructor({
     label = '',
@@ -31,9 +33,7 @@ export class LinkComponent {
       .filter(Boolean)
       .join(' ');
 
-    const dataAttributes = Object.entries(this.data)
-      .map(([key, value]) => `data-${key}="${value}"`)
-      .join(' ');
+    const dataAttributes = toDataAttributes(this.data);
 
     const idAttr = this.id ? `id="${this.id}"` : '';
     const ariaAttr = this.ariaLabel ? `aria-label="${this.ariaLabel}"` : '';

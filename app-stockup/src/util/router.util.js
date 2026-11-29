@@ -55,13 +55,23 @@ export class Router {
             ({ path }) => path === currentPath
         );
 
-        // Limpa animações, listeners e instâncias de gráficos da página anterior
-        try {
-            this.currentComponent?.destroy?.();
-        } catch (error) {
-            console.error('[Router] Falha ao desmontar a página anterior:', error);
+        // Rotas que compartilham o mesmo shell (ex.: /app/*) apenas trocam a
+        // view interna, sem desmontar header/menu/navegação.
+        const canReuseShell = Boolean(
+            route?.shellId
+            && this.currentComponent?.shellId === route.shellId
+            && typeof this.currentComponent.setRoute === 'function'
+        );
+
+        if (!canReuseShell) {
+            // Limpa animações, listeners e instâncias de gráficos da página anterior
+            try {
+                this.currentComponent?.destroy?.();
+            } catch (error) {
+                console.error('[Router] Falha ao desmontar a página anterior:', error);
+            }
+            this.currentComponent = null;
         }
-        this.currentComponent = null;
 
         if (!route) {
             document.body.classList.remove('route-fullscreen');
@@ -94,6 +104,12 @@ export class Router {
         );
 
         document.title = route.title ?? 'StockUp';
+
+        if (canReuseShell) {
+            this.currentComponent.setRoute(route, this.app);
+            window.scrollTo(0, 0);
+            return;
+        }
 
         const component = route.component();
         const html = typeof component === 'string'

@@ -2,7 +2,7 @@ import {
     createCharts,
     mountCharts,
     destroyCharts,
-} from '../components/chart.component.js';
+} from '../../components/chart.component.js';
 
 const DIAS_SEMANA = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 
@@ -59,7 +59,7 @@ export class DashboardPage {
         ].map(card => /*html*/`
             <section class="card-3d flex justify-center items-start flex-col gap-4 p-4">
                 <h2 class="font-display flex justify-start items-center gap-4 w-fit text-3xl p-4 line-gradient-after ">
-                    <i class="${card.icon}"></i
+                    <i class="${card.icon}" aria-hidden="true"></i>
                     ${card.title}
                 </h2>
                 <p class="font-display text-5xl text-gray-500 text-center dark:text-white/75">${card.content}</p>

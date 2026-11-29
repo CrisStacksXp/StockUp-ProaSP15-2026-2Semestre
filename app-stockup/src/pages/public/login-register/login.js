@@ -1,5 +1,5 @@
-import { TextBoxComponent } from '../../components/text-box.js';
-import { ButtonComponent } from '../../components/button.js';
+import { TextBoxComponent } from '../../../components/text-box.component.js';
+import { ButtonComponent } from '../../../components/button.component.js';
 import { LoginRegisterContainer } from './login-register-container.js';
 
 export class Login {
