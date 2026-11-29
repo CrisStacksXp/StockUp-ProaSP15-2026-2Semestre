@@ -1,7 +1,8 @@
 import { TextBoxComponent } from '../../components/text-box.js';
 import { ButtonComponent } from '../../components/button.js';
 import { LoginRegisterContainer } from './login-register-container.js';
-
+import { authservice } from '../../services/auth.services.js';
+import { mountAuthForm } from '../../util/auth-form.util.js';
 export class Login {
     render() {
         const fields = [
@@ -49,5 +50,18 @@ export class Login {
                 </a>
             `,
         }).render();
+        }
+        //literalmente copiei e coleikkkk
+        mount(root = document) {
+        return mountAuthForm(root, 'form[data-auth="login"]', 
+            async(values) => { 
+                const email = (values.email ?? '').trim()
+                const password = values.password ?? ''
+                const { error } = await authservice.login(email, password,);
+                if (error) return error;
+                return null
+            });
+        }
+    
     }
-}
+

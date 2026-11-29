@@ -1,5 +1,5 @@
 import { isAuthenticated, signIn, signOut } from './auth.util.js';
-
+import { authservice } from '../services/auth.services.js';
 export class Router {
 
     constructor(routes) {
@@ -16,6 +16,8 @@ export class Router {
         }
 
         this.currentComponent = null;
+        this.currentUser = null;
+        this.currentReady = false;
     }
 
     navigate(path) {
@@ -71,9 +73,9 @@ export class Router {
             `;
             return;
         }
-
-        const authenticated = isAuthenticated();
-
+        //  entendi essa instrucao masss pode ser somente um boolean aqui  
+        //const authenticated = isAuthenticated();
+        const authenticated = Boolean(this.currentUser);
         // Rota do painel sem sessão: guarda o destino original e abre o login.
         if (route.protected && !authenticated) {
             const next = currentPath + window.location.search;
@@ -113,18 +115,17 @@ export class Router {
     }
 
     init() {
-        document.addEventListener('click', (event) => {
+        document.addEventListener('click', async (event) => {
 
             const action = event.target.closest('[data-action="logout"]');
             if (action) {
                 event.preventDefault();
-                signOut();
+                await authservice.logout();
                 this.navigate('/');
                 return;
             }
 
             const link = event.target.closest('[data-link]');
-
             if (!link) return;
 
             event.preventDefault();
@@ -136,28 +137,33 @@ export class Router {
 
         // Login e cadastro são formulários declarativos: o roteador cuida da
         // sessão e do redirecionamento, sem acoplar as páginas à instância dele.
-        document.addEventListener('submit', (event) => {
-            const form = event.target.closest('form[data-auth]');
+        //document.addEventListener('submit', (event) => {
+        //    const form = event.target.closest('form[data-auth]');
 
-            if (!form) return;
+        //    if (!form) return;
 
-            event.preventDefault();
+        //    event.preventDefault();
 
-            const kind = form.getAttribute('data-auth');
-            if (kind !== 'login' && kind !== 'register') return;
+        //    const kind = form.getAttribute('data-auth');
+        //    if (kind !== 'login' && kind !== 'register') return;
 
-            const email = form.elements.namedItem('email')?.value?.trim() || '';
-            const name = form.elements.namedItem('name')?.value?.trim() || '';
-
-            signIn({ email, name });
-            this.navigate(this.getPostLoginPath());
-        });
-
+        //    const email = form.elements.namedItem('email')?.value?.trim() || '';
+        //    const name = form.elements.namedItem('name')?.value?.trim() || '';
+        //    
+        //    signIn({ email, name });
+        //    this.navigate(this.getPostLoginPath());
+        //});
+        //menezes: boa mocking, mock (sei la como se chama) mas já que a gnt vai usar o firebase, nos teremos um back de verdade agr
         window.addEventListener('popstate', () => {
             this.render();
         });
 
+        
+        authservice.callback((user) => {
+        this.currentUser = user;
+        this.currentReady = true;    
         this.render();
-    }
+    });
 
+    }
 }

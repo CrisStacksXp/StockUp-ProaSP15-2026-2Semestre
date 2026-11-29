@@ -1,7 +1,8 @@
 import { TextBoxComponent } from '../../components/text-box.js';
 import { ButtonComponent } from '../../components/button.js';
 import { LoginRegisterContainer } from './login-register-container.js';
-
+import { authservice, AuthService } from '../../services/auth.services.js';
+import { mountAuthForm } from '../../util/auth-form.util.js';
 export class Register {
     render() {
         const fields = [
@@ -59,4 +60,21 @@ export class Register {
             `,
         }).render();
     }
+
+    //seguindo a logica do to-do-list
+    // entao ficaria assim 
+    // eu n lembro se era dashboard n(spoiler n era dashboard)
+    mount(root = document){
+        return mountAuthForm(root, 'form[data-auth="register"]', 
+            async(values) => { 
+                const name = (values.name ?? '').trim()
+                const email = (values.email ?? '').trim()
+                const password = values.password ?? ''
+                const { error } = await authservice.registro(email, password, name);
+                if (error) return error;
+                //esse this podemos tirar em updates futuras, já la na router.util deixa sincronizado
+                this.navigate('/app');
+                return null
+            });
+        }
 }
