@@ -1,8 +1,8 @@
 import { TextBoxComponent } from '../../../components/text-box.component.js';
 import { ButtonComponent } from '../../../components/button.component.js';
 import { LoginRegisterContainer } from './login-register-container.js';
-import { authservice, AuthService } from '../../services/auth.services.js';
-import { mountAuthForm } from '../../util/auth-form.util.js';
+import { authservice } from '../../../services/auth.services.js';
+import { mountAuthForm } from '../../../util/auth-form.util.js';
 export class Register {
     render() {
         const fields = [
