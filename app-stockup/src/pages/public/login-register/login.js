@@ -12,7 +12,7 @@ export class Login {
                 label: 'E-mail',
                 placeholder: 'Digite seu e-mail',
                 required: true,
-                className: 'control-3d outline-none',
+                className: 'control-3d ',
                 iconRight: 'ph ph-paper-plane-tilt p-2 bg-obsidian-300 text-mist-100 rounded-full',
             }).render(),
             new TextBoxComponent({
@@ -21,7 +21,7 @@ export class Login {
                 label: 'Senha',
                 placeholder: 'Digite sua senha',
                 required: true,
-                className: 'control-3d outline-none',
+                className: 'control-3d ',
                 iconRight: 'ph ph-keyhole p-2 bg-obsidian-300 text-mist-100 rounded-full',
             }).render(),
         ].join('');
@@ -39,6 +39,7 @@ export class Login {
             subtitle: 'Acesse seu painel para acompanhar estoque e vendas.',
             content: /*html*/ `
                 <form data-auth="login" class="flex flex-col gap-4">
+                    <p data-auth-error class="hidden rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-500" role="alert"></p>
                     ${fields}
                     ${submit}
                 </form>

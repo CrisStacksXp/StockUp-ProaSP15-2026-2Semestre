@@ -22,7 +22,11 @@ export function initThemeToggle() {
             Math.max(y, window.innerHeight - y)
         );
 
-        if (!document.startViewTransition) {
+        const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        if (!document.startViewTransition || prefersReducedMotion) {
             applyThemeToggle(willBeDark);
             return;
         }
@@ -64,4 +68,9 @@ function applyThemeToggle(makeDark) {
         document.documentElement.classList.remove('dark');
         localStorage.setItem('theme', 'light');
     }
+
+    // Permite que componentes (ex.: gráficos) reajam à troca de tema.
+    window.dispatchEvent(new CustomEvent('stockup:themechange', {
+        detail: { theme: makeDark ? 'dark' : 'light' },
+    }));
 }

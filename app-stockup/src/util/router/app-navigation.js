@@ -15,7 +15,10 @@ import { ListProductsPage } from '../../pages/app/list-products.page.js';
 import { RegisterProductsPage } from '../../pages/app/register-products.page.js';
 import { NewSalesPage } from '../../pages/app/new-sales.page.js';
 import { GoodsReceiptPage } from '../../pages/app/goods-receipt.page.js';
-import { PlaceholderPage } from '../../pages/app/placeholder.page.js';
+import { SettingsPage } from '../../pages/app/settings.page.js';
+import { PlanPage } from '../../pages/app/plan.page.js';
+import { HelpPage } from '../../pages/app/help.page.js';
+import { LgpdPage } from '../../pages/app/lgpd.page.js';
 
 export const APP_SHELL_ID = 'app';
 
@@ -89,11 +92,7 @@ export const appNavigation = [
         title: 'Configurações — StockUp',
         heading: 'Configurações',
         subtitle: 'Ajuste as preferências da sua conta.',
-        component: () => new PlaceholderPage({
-            title: 'Configurações',
-            description: 'As preferências da conta serão exibidas aqui.',
-            icon: 'ph ph-gear',
-        }),
+        component: () => new SettingsPage(),
         menu: true,
     },
     {
@@ -104,11 +103,7 @@ export const appNavigation = [
         title: 'Meu plano — StockUp',
         heading: 'Meu plano atual',
         subtitle: 'Acompanhe os recursos disponíveis para a sua conta.',
-        component: () => new PlaceholderPage({
-            title: 'Meu plano atual',
-            description: 'Os detalhes do plano serão exibidos aqui.',
-            icon: 'ph ph-currency-dollar',
-        }),
+        component: () => new PlanPage(),
         menu: true,
     },
     {
@@ -119,11 +114,7 @@ export const appNavigation = [
         title: 'Ajuda — StockUp',
         heading: 'Tirar dúvidas',
         subtitle: 'Encontre respostas para usar o StockUp melhor.',
-        component: () => new PlaceholderPage({
-            title: 'Central de ajuda',
-            description: 'A documentação de apoio será exibida aqui.',
-            icon: 'ph ph-headset',
-        }),
+        component: () => new HelpPage(),
         menu: true,
     },
     {
@@ -134,11 +125,7 @@ export const appNavigation = [
         title: 'LGPD — StockUp',
         heading: 'LGPD',
         subtitle: 'Informações sobre privacidade e seus dados.',
-        component: () => new PlaceholderPage({
-            title: 'Privacidade e LGPD',
-            description: 'As informações sobre tratamento de dados serão exibidas aqui.',
-            icon: 'ph ph-lock-key',
-        }),
+        component: () => new LgpdPage(),
         menu: true,
     },
     {

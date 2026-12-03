@@ -173,17 +173,6 @@
   transform-origin: left center;
 }
 
-/* ---------- Acessibilidade ---------- */
-.about-page :is(a, button):focus-visible {
-  outline: 2px solid #f3f2ed;
-  outline-offset: 3px;
-  border-radius: 0.25rem;
-}
-
-.about-page .is-light :is(a, button):focus-visible {
-  outline-color: #080808;
-}
-
 /* ---------- Movimento reduzido ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero-orbit,

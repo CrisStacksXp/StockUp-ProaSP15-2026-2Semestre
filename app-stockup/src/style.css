@@ -21,6 +21,17 @@
   --font-display: 'Jura', 'Inter', sans-serif;
   --font-ui: 'Poppins', 'Inter', sans-serif;
   --font-jura: 'Jura', sans-serif;
+
+  /* Status de estoque definidos no AGENTS.MD */
+  --color-stock-critical: #fb2c36;
+  --color-stock-low: #ff6900;
+  --color-stock-attention: #f0b100;
+  --color-stock-safe: #00bc7d;
+
+  /* Paleta da página institucional (AboutStockUp) */
+  --color-paper: #f3f2ed;
+  --color-ink: #080808;
+  --color-mint: #7cf5c8;
 }
 
 @layer base {
@@ -209,6 +220,7 @@
 
   .line-gradient-after {
     position: relative;
+    padding-bottom: 4px;
   }
 
   .line-gradient-after::after {
@@ -243,4 +255,41 @@ html:not(.dark)::view-transition-old(root) {
 
 html:not(.dark)::view-transition-new(root) {
   z-index: 1;
+}
+
+/* Nenhum controle exibe outline; o feedback vem dos estados 3D existentes. */
+@layer base {
+  :where(a, button, input, select, textarea, summary):focus,
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: none !important;
+  }
+}
+
+/* Evita que o botão do VLibras cubra a navegação inferior do App no mobile. */
+[vw-access-button] {
+  margin-bottom: 4.5rem !important;
+}
+
+@media (min-width: 768px) {
+  [vw-access-button] {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Respeita a preferência do usuário por menos movimento em toda a aplicação. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
 }

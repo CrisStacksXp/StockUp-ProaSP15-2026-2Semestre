@@ -45,7 +45,7 @@ export class AuthService{
     async login(email, password){
         try{
             const { user } = await signInWithEmailAndPassword(auth, email, password);
-            return {user: null, error: brErros(error.code)};
+            return { user, error: null };
         }catch (error){
         return {user: null, error: brErros(error.code)}
     }

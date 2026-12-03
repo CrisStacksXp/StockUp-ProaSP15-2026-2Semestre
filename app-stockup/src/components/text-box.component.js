@@ -6,6 +6,7 @@ export class TextBoxComponent {
     value = '',
     placeholder = 'Digite aqui...',
     label = '',            // Rótulo opcional acima do input
+    ariaLabel = '',        // Nome acessível quando não há label visível
     name = '',
     id = '',
     iconLeft = '',         // ex: 'ph ph-envelope'
@@ -20,6 +21,7 @@ export class TextBoxComponent {
     this.value = value;
     this.placeholder = placeholder;
     this.label = label;
+    this.ariaLabel = ariaLabel;
     this.name = name;
     this.id = id || (name ? `input-${name}` : '');
     this.iconLeft = iconLeft;
@@ -32,14 +34,15 @@ export class TextBoxComponent {
   }
 
   render() {
-    
+    const errorId = this.error && this.id ? `${this.id}-error` : '';
+
     const inputClasses = [
       'w-full',
       'justify-start',
       'cursor-text',
       'placeholder:text-gray-400 dark:placeholder:text-gray-500',
-      this.iconLeft ? 'pl-10' : '',
-      this.iconRight ? 'pr-10' : '',
+      this.iconLeft ? 'pl-11' : '',
+      this.iconRight ? 'pr-12' : '',
       this.error ? '!border-red-500 dark:!border-red-500' : '',
       this.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '',
       this.className,
@@ -54,6 +57,9 @@ export class TextBoxComponent {
     const valueAttr = this.value ? `value="${this.value}"` : '';
     const disabledAttr = this.disabled ? 'disabled' : '';
     const requiredAttr = this.required ? 'required' : '';
+    const ariaLabelAttr = this.ariaLabel ? `aria-label="${this.ariaLabel}"` : '';
+    const invalidAttr = this.error ? 'aria-invalid="true"' : '';
+    const describedByAttr = errorId ? `aria-describedby="${errorId}"` : '';
 
     return /* html */ `
       <div class="flex flex-col gap-1.5 w-full max-w-4xl text-lg">
@@ -85,6 +91,9 @@ export class TextBoxComponent {
             ${valueAttr}
             ${disabledAttr}
             ${requiredAttr}
+            ${ariaLabelAttr}
+            ${invalidAttr}
+            ${describedByAttr}
             ${dataAttributes}
           />
 
@@ -97,7 +106,7 @@ export class TextBoxComponent {
 
         ${
           this.error
-            ? `<span class="text-xs text-red-500 font-medium" role="alert">${this.error}</span>`
+            ? `<span id="${errorId}" class="text-xs text-red-500 font-medium" role="alert">${this.error}</span>`
             : ''
         }
       </div>

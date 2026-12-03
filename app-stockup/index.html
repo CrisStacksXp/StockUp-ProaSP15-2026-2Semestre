@@ -2,8 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon-stockup.png" />
-    <link rel="apple-touch-icon" href="/favicon-stockup-180.png" />
+    <link rel="icon" type="image/svg+xml" href="/logo-stockup.svg" />
     <link
       rel="stylesheet"
       type="text/css"
@@ -34,6 +33,22 @@
   </head>
   <body class="bg-mist-300 dark:bg-obsidian-300">
     <div id="app"></div>
+
+    <!-- VLibras: acessibilidade em Libras (integração oficial). -->
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      if (window.VLibras && !window.__stockupVlibrasInit) {
+        window.__stockupVlibrasInit = true;
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+      }
+    </script>
+
     <script type="module" src="/src/main.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>

@@ -174,6 +174,11 @@ export class Router {
             this.render();
         });
 
+        // Navegação programática usada por páginas após operações bem-sucedidas.
+        window.addEventListener('stockup:navigate', (event) => {
+            if (typeof event.detail === 'string') this.navigate(event.detail);
+        });
+
         
         authservice.callback((user) => {
         this.currentUser = user;
@@ -182,4 +187,9 @@ export class Router {
     });
 
     }
+}
+
+/** Solicita navegação ao roteador sem acoplar a página à instância dele. */
+export function navigateTo(path) {
+    window.dispatchEvent(new CustomEvent('stockup:navigate', { detail: path }));
 }

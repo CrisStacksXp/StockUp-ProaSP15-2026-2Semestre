@@ -261,7 +261,7 @@ export class AboutStockUp {
           <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
             <a href="#inicio" class="flex items-center" aria-label="StockUp — início">
               <img
-                src="/logo-stockUp.png"
+                src="/logo-stockup.svg"
                 alt=""
                 width="617"
                 height="166"
@@ -430,17 +430,19 @@ export class AboutStockUp {
                   <div class="absolute inset-[17%] rounded-full border border-white/[.07]" aria-hidden="true"></div>
 
                   <div class="relative flex h-full items-center justify-center" data-float>
-                    <picture>
-                      <source srcset="/stockUp-neon.webp" type="image/webp" />
+                    <div class="flex w-[78%] flex-col items-center justify-center">
                       <img
-                        src="/stockUp-neon.png"
-                        alt=""
-                        width="1282"
-                        height="1117"
-                        class="w-[82%] drop-shadow-[0_0_70px_rgba(94,234,212,.22)]"
+                        src="/logo-StockUp.svg"
+                        alt="Logo StockUp"
+                        width="300"
+                        height="160"
+                        class="h-auto w-full max-w-[10rem]"
                         fetchpriority="high"
                       />
-                    </picture>
+                      <p class="mt-5 text-center font-ui text-xs uppercase tracking-[0.2em] text-white/55">
+                        Gestão de estoque
+                      </p>
+                    </div>
                   </div>
 
                   <div
@@ -780,7 +782,7 @@ export class AboutStockUp {
           <div class="mx-auto grid max-w-7xl gap-10 border-t border-ink/10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
             <div class="sm:col-span-2 lg:col-span-2">
               <img
-                src="/logo-stockUp.png"
+                src="/logo-stockup.svg"
                 alt="StockUp"
                 width="617"
                 height="166"
@@ -831,7 +833,6 @@ export class AboutStockUp {
                 <li>Menezes</li>
                 <li>Vitória</li>
                 <li>Laura</li>
-                <li>Luan</li>
                 <li>Lívia</li>
               </ul>
             </div>

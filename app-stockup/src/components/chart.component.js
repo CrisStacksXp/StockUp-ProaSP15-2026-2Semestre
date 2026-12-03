@@ -50,6 +50,7 @@ export class ChartComponent {
         const {
             id,
             className = '',
+            ariaLabel = '',
             type = 'bar',
             height = 300,
             series = [],
@@ -60,6 +61,7 @@ export class ChartComponent {
 
         this.id = id ?? `stockup-chart-${++instanceCount}`;
         this.className = className;
+        this.ariaLabel = ariaLabel || `Gráfico de ${type}`;
 
         this.options = {
             ...rest,
@@ -92,7 +94,7 @@ export class ChartComponent {
                 class="${classes}"
                 style="min-height: ${height}px;"
                 role="img"
-                aria-label="Gráfico ${this.id}"
+                aria-label="${this.ariaLabel}"
             ></div>
         `;
     }

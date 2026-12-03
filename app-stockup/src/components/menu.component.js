@@ -22,13 +22,17 @@ export class MenuComponent {
             <aside
                 id="app-menu"
                 data-menu-panel
-                hidden
-                class="card-3d fixed right-0 top-0 z-40 flex justify-center items-center h-screen w-80 max-w-[88vw] flex-col gap-6 rounded-none p-8 transition-transform duration-300"
-                aria-label="Menu de navegação"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="app-menu-title"
+                aria-hidden="true"
+                tabindex="-1"
+                inert
+                class="card-3d fixed right-0 top-0 z-50 flex h-screen w-80 max-w-[88vw] translate-x-full flex-col items-center justify-center gap-6 rounded-none p-8 opacity-0 pointer-events-none transition-[transform,opacity] duration-300"
             >
                 <div class="flex items-center justify-center gap-4">
                     <div>
-                        <h2 class="font-display text-6xl font-semibold text-gray-900 dark:text-white">
+                        <h2 id="app-menu-title" class="font-display text-6xl font-semibold text-gray-900 dark:text-white">
                             ${this.greeting}
                         </h2>
                         <p class="font-ui text-base text-gray-500 dark:text-white/60">
