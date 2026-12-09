@@ -55,7 +55,14 @@ function validateProduct(data = {}) {
 
 /** Escuta apenas os produtos do usuário autenticado. */
 export function subscribeProducts(callback) {
-    const uid = currentUid();
+    let uid;
+    try {
+        uid = currentUid();
+    } catch (error) {
+        callback([], error);
+        return () => {};
+    }
+
     const productsQuery = query(
         collection(db, PRODUCTS),
         where('userId', '==', uid),
@@ -83,7 +90,14 @@ export function subscribeProducts(callback) {
 
 /** Escuta apenas as movimentações do usuário autenticado. */
 export function subscribeMovements(callback) {
-    const uid = currentUid();
+    let uid;
+    try {
+        uid = currentUid();
+    } catch (error) {
+        callback([], error);
+        return () => {};
+    }
+
     const movementsQuery = query(
         collection(db, MOVEMENTS),
         where('userId', '==', uid),

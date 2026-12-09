@@ -1,4 +1,3 @@
-import { isAuthenticated, signIn, signOut } from './auth.util.js';
 import { authservice } from '../services/auth.services.js';
 export class Router {
 
@@ -65,6 +64,18 @@ export class Router {
             && typeof this.currentComponent.setRoute === 'function'
         );
 
+        // Aguarda o Firebase restaurar a sessão antes de decidir redirecionamentos.
+        // Evita enviar um usuário autenticado para /login ao atualizar /app.
+        if (!this.currentReady) {
+            document.title = 'Carregando — StockUp';
+            this.app.innerHTML = `
+                <main class="flex min-h-screen items-center justify-center bg-mist-100 px-6 text-gray-700 dark:bg-obsidian-300 dark:text-white/80">
+                    <p class="font-ui text-base">Carregando...</p>
+                </main>
+            `;
+            return;
+        }
+
         if (!canReuseShell) {
             // Limpa animações, listeners e instâncias de gráficos da página anterior
             try {
@@ -79,12 +90,14 @@ export class Router {
             document.body.classList.remove('route-fullscreen');
             document.title = 'Página não encontrada — StockUp';
             this.app.innerHTML = `
-                <h1>Página não encontrada!</h1>
+                <main class="flex min-h-screen flex-col items-center justify-center gap-4 bg-mist-100 px-6 text-center dark:bg-obsidian-300">
+                    <h1 class="font-display text-3xl font-semibold text-gray-900 dark:text-white">Página não encontrada</h1>
+                    <a href="/" data-link class="control-3d control-3d-hover font-ui">Voltar ao início</a>
+                </main>
             `;
             return;
         }
-        //  entendi essa instrucao masss pode ser somente um boolean aqui  
-        //const authenticated = isAuthenticated();
+
         const authenticated = Boolean(this.currentUser);
         // Rota do painel sem sessão: guarda o destino original e abre o login.
         if (route.protected && !authenticated) {
@@ -179,12 +192,14 @@ export class Router {
             if (typeof event.detail === 'string') this.navigate(event.detail);
         });
 
-        
-        authservice.callback((user) => {
-        this.currentUser = user;
-        this.currentReady = true;    
+        // Render inicial mostra estado de carregamento até o Firebase responder.
         this.render();
-    });
+
+        authservice.callback((user) => {
+            this.currentUser = user;
+            this.currentReady = true;
+            this.render();
+        });
 
     }
 }

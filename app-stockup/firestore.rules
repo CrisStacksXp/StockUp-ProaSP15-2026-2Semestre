@@ -1,11 +1,38 @@
 rules_version = '2';
 
-// ATENÇÃO: Regras abertas para fins acadêmicos/demonstração.
-// Não usar em produção. Antes de publicar, restringir por autenticação e por userId.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Produtos: cada usuário acessa apenas os próprios documentos.
+    match /products/{productId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow read, update, delete: if isOwner(resource.data.userId);
+    }
+
+    // Movimentações: histórico do próprio usuário.
+    match /movements/{movementId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow read: if isOwner(resource.data.userId);
+
+      // Movimentações não são editadas/removidas pela interface.
+      allow update, delete: if false;
+    }
+
+    // Bloqueia qualquer outra coleção por padrão.
     match /{document=**} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
   }
 }
